@@ -1,93 +1,280 @@
-# BusterBlock
-
-
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://git.dti.crosemont.quebec/serviceechange/busterblock.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://git.dti.crosemont.quebec/serviceechange/busterblock/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
+## API de Location de Médias (BusterBlock)
 
 ## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Cette API REST a pour objectif de résoudre la complexité opérationnelle d'un service de location de médias pour la succursale fictive de **BusterBlock**. Elle permet de gérer de manière centralisée et automatisée le catalogue (films et jeux vidéo), les transactions de location, et les différents types d'utilisateurs. L'objectif est d'assurer une gestion plus efficace et d'optimiser l'expérience utilisateur.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+```plantuml
+@startuml
+left to right direction
+skinparam packageStyle rectangle
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+actor "personne non-membre" as nonMember
+
+rectangle "API publique de BusterBlock" {
+  nonMember --> (Consulter le répertoire des médias)
+  nonMember --> (Rechercher un item par titre)
+  nonMember --> (Consulter le détail d'un item)
+  nonMember --> (Inscription au service)
+}
+@enduml
+```
+
+```plantuml
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Membre" as member
+
+rectangle "Accès Membre (BusterBlock API)" {
+  member --> (1. Consulter le répertoire des médias)
+  member --> (2. Rechercher des items)
+  member --> (3. Location des items)
+  member --> (4. Retour des items)
+  member --> (5. Ré-inscription / Gestion Abonnement)
+}
+@enduml
+```
+
+```plantuml
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Employé" as employee
+
+rectangle "Accès Employé (BusterBlock API)" {
+  employee --> (1. Consulter le répertoire des médias)
+  employee --> (2. Rechercher des items)
+  employee --> (3. Modifier la location / disponibilité)
+}
+@enduml
+```
+
+```plantuml
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Manager" as manager
+
+rectangle "Accès Manager (BusterBlock API)" {
+  manager --> (1. Consulter le répertoire des médias)
+  manager --> (2. Rechercher des items)
+  manager --> (3. Location des items)
+  manager --> (4. Retour des items)
+  manager --> (5. Modifier la location / disponibilité)
+  manager --> (6. Modifier/Ajouter/Supprimer l’item)
+  manager --> (7. Manipuler les abonnements)
+}
+@enduml
+```
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Étapes à suivre pour installer l'API sur un serveur.
+
+À venir
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+Le fonctionnement de l'API dépend des droits d'accès de l'utilisateur.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Droits d'Accès et Authentification
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Voici un aperçu des permissions par rôle :
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+| Acteur | Lecture du Répertoire | Inscription/Ré-inscription | Location/Retour d'Items | Modification Location/Disponibilité | CRUD sur les Médias (Item) | Manipuler Abonnements |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Non-Membre** | ✔️ | ✔️ (Inscription) | ❌ | ❌ | ❌ | ❌ |
+| **Membre** | ✔️ | ✔️ (Ré-inscription) | ✔️ | ❌ | ❌ | ✔️ (Ré-inscription) |
+| **Employé** | ✔️ | ❌ | ❌ | ✔️ | ❌ | ❌ |
+| **Manager** | ✔️ | ❌ | ✔️ | ✔️ | ✔️ (Ajout/Modif./Suppr.) | ✔️ |
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### Exemples de Requêtes (Simulation)
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Voici une simulation des requêtes HTTP pour chaque rôle, utilisant le domaine fictif `https://BusterBlock/api/v1`.
 
-## License
-For open source projects, say how it is licensed.
+#### Requêtes pour les Non-Membres
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+| Action | Méthode & Endpoint | Détails |
+| :--- | :--- | :--- |
+| **Lister tous les médias** | `GET /medias` | Retourne la liste complète du catalogue. |
+| **Rechercher un média par titre** | `GET /medias?titre=Comment%Passer%Un%Projet` | Recherche filtrée par mot-clé dans le titre. |
+| **Consulter le détail d'un item** | `GET /medias/420` | Retourne les informations complètes d'un média spécifique. |
+
+#### Requêtes pour les Membres
+
+| Action | Méthode & Endpoint | Corps (Body) |
+| :--- | :--- | :--- |
+| **Emprunter un item** | `POST /locations` | `{ "id_membre": 1, "id_media": 420 }` |
+| **Retourner un item** | `PATCH /locations/{id_location}` | `{ "date_retour": "2025-09-23" }` |
+
+#### Requêtes pour les Gestionnaires (Employé / Manager)
+
+| Action | Rôle | Méthode & Endpoint | Corps (Body) |
+| :--- | :--- | :--- | :--- |
+| **Modifier la disponibilité** | Employé/Manager | `PUT /medias/420` | `{ "disponible": false }` |
+| **Ajouter un item** | Manager | `POST /medias` | `{ "titre": "Nouveau Film", "type_media": "film", "genre": "Horreur", "disponible": true }` |
+| **Supprimer un item** | Manager | `DELETE /medias/420` | |
+
+---
+
+## Contributeurs
+
+
+### Modèle Relationnel (Tien)
+
+
+```plantuml
+@startuml
+hide methods
+skinparam classAttributeIconSize 0
+
+entity Membres {
+  *id_membre: INT <<PK>>
+  --
+  nom: VARCHAR(50)
+  prenom: VARCHAR(50)
+  courriel: VARCHAR(80) <<Unique>>
+  mot_de_passe: VARCHAR(255)
+  abonnement_valide: BOOLEAN
+}
+
+entity Medias {
+  *id_media: INT <<PK>>
+  --
+  titre: VARCHAR(100)
+  type_media: VARCHAR(50)
+  genre: VARCHAR(50)
+  resume: TEXT
+  disponible: BOOLEAN
+}
+
+entity Locations {
+  *id_location: INT <<PK>>
+  --
+  id_membre: INT <<FK>>
+  id_media: INT <<FK>>
+  date_location: TIMESTAMP
+  date_retour: TIMESTAMP <<Nullable>>
+}
+
+Membres "1" -- "0..*" Locations : "loue"
+Medias "1" -- "0..*" Locations : "est loué"
+@enduml
+
+```
+
+### Retour Item (Tien)
+
+```plantuml
+@startuml
+' Actors
+actor "Membre" as member
+participant "Application cliente" as app
+participant "API REST de BusterBlock" as api
+participant "Base de données" as db
+
+' Sequence flow
+member -> app : retourne un item
+app -> api : PUT /api/v1/locations/{id_location}
+note right of api
+  Requête pour mettre à jour
+  le statut de la location.
+end note
+
+api -> db : SELECT * FROM Locations WHERE id_location = {id}
+note right of db
+  Vérifie que la location
+  existe.
+end note
+
+db --> api : données de la location
+api -> db : UPDATE Locations SET date_retour = {date_courante} WHERE id_location = {id}
+note right of db
+  Met à jour la date de retour.
+end note
+
+api -> db : UPDATE Medias SET disponible = TRUE WHERE id_media = {id}
+note right of db
+  Rend l'item à nouveau
+  disponible.
+end note
+
+db --> api : confirmation
+api --> app : 200 OK
+app --> member : Confirmation du retour de l'item
+@enduml
+
+```
+
+### Recherche des items (Eloge)
+
+```plantuml
+@startuml
+title Rechercher des items (BusterBlock)
+
+actor "Utilisateur (non-membre ou membre)" as user
+participant "Application cliente" as client
+participant "API REST BusterBlock" as api
+database "BD BusterBlock" as bd
+
+user -> client : Entrer un mot-clé et lancer la recherche
+client -> api : GET /api/v1/medias?titre=motclé
+api -> bd : Chercher les items correspondant au mot-clé
+bd -> api : Retourner la liste d’items
+api -> client : 200 OK [liste d’items JSON]
+client -> user : Afficher la liste des résultats
+@enduml
+
+```
+
+### Recherche des items sans resultats (Eloge)
+
+```plantuml
+@startuml
+title Rechercher des items (aucun résultat trouvé)
+
+actor "Utilisateur" as user
+participant "Application cliente" as client
+participant "API REST BusterBlock" as api
+database "BD BusterBlock" as bd
+
+user -> client : Entrer un mot-clé (ex. "FilmInexistant")
+client -> api : GET /api/v1/medias?titre=FilmInexistant
+api -> bd : Rechercher les items correspondant
+bd -> api : Aucun item trouvé
+api -> client : 200 OK []
+client -> user : Afficher "Aucun résultat"
+@enduml
+```
+
+### Description d'un item (Eloge)
+
+```plantuml
+@startuml
+title Description d’un item (BusterBlock)
+
+actor "Utilisateur (non-membre ou membre)" as user
+participant "Application cliente" as client
+participant "API REST BusterBlock" as api
+database "BD BusterBlock" as bd
+
+user -> client : Cliquer sur un item
+client -> api : GET /api/v1/medias/{id}
+api -> bd : Rechercher l’item par son id
+bd -> api : Retourner les informations de l’item
+api -> client : 200 OK {détails item JSON}
+client -> user : Afficher la description complète
+@enduml
+
+```
+
+## Licence
+
+API de locations de Medias © 2025 by Richard Tien Tran, Lucas Bidault-Meresse, Eloge Assiobo Kossi Mawuli et Matthew Sabourin est distribué sous licence CC BY-NC-SA 4.0.
+Pour consulter les détails de la licence, visitez https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+## État du projet et développement futur
+
+À venir
