@@ -1,5 +1,3 @@
-```plantuml
-@startuml
 hide methods
 skinparam classAttributeIconSize 0
 
@@ -34,6 +32,3 @@ entity Locations {
 
 Membres "1" -- "0..*" Locations : "loue"
 Medias "1" -- "0..*" Locations : "est loué"
-@enduml
-
-```

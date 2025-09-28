@@ -1,5 +1,3 @@
-```plantuml
-@startuml
 left to right direction
 skinparam packageStyle rectangle
 
@@ -14,5 +12,3 @@ rectangle "Accès Manager (BusterBlock API)" {
   manager --> (Modifier/Ajouter/Supprimer l’item)
   manager --> (Manipuler les abonnements)
 }
-@enduml
-```
