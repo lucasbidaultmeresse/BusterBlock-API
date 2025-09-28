@@ -1,5 +1,3 @@
-```plantuml
-@startuml
 ' Actors
 actor "Membre" as member
 participant "Application cliente" as app
@@ -35,6 +33,3 @@ end note
 db --> api : confirmation
 api --> app : 200 OK
 app --> member : Confirmation du retour de l'item
-@enduml
-
-```
