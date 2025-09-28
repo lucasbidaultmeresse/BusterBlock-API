@@ -1,0 +1,14 @@
+```plantuml
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Employé" as employee
+
+rectangle "Accès Employé (BusterBlock API)" {
+  employee --> (Consulter le répertoire des médias)
+  employee --> (Rechercher des items)
+  employee --> (Modifier la location / disponibilité)
+}
+@enduml
+```

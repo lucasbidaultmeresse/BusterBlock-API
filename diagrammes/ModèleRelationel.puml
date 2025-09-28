@@ -1,0 +1,39 @@
+```plantuml
+@startuml
+hide methods
+skinparam classAttributeIconSize 0
+
+entity Membres {
+  *id_membre: INT <<PK>>
+  --
+  nom: VARCHAR(50)
+  prenom: VARCHAR(50)
+  courriel: VARCHAR(80) <<Unique>>
+  mot_de_passe: VARCHAR(255)
+  abonnement_valide: BOOLEAN
+}
+
+entity Medias {
+  *id_media: INT <<PK>>
+  --
+  titre: VARCHAR(100)
+  type_media: VARCHAR(50)
+  genre: VARCHAR(50)
+  resume: TEXT
+  disponible: BOOLEAN
+}
+
+entity Locations {
+  *id_location: INT <<PK>>
+  --
+  id_membre: INT <<FK>>
+  id_media: INT <<FK>>
+  date_location: TIMESTAMP
+  date_retour: TIMESTAMP <<Nullable>>
+}
+
+Membres "1" -- "0..*" Locations : "loue"
+Medias "1" -- "0..*" Locations : "est loué"
+@enduml
+
+```
