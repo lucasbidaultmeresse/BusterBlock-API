@@ -1,0 +1,35 @@
+@startuml
+left to right direction 
+ 
+rectangle "<img:https://cdn-icons-png.flaticon.com/512/3736/3736531.png{scale=0.25}>\nMembre" as m
+rectangle "<img:https://cdn-icons-png.flaticon.com/128/3736/3736509.png{scale=1}>\nEmployé" as e
+ 
+rectangle "Collections des Magasins" {
+usecase "Chercher un Magasin" as UC1
+note right of UC1 #PaleGreen : GET paramétré
+usecase "Consulter les Détails d'un Magasin" as UC2
+note right of UC2 #PaleGreen : GET par ID
+usecase "Modifier les Détails d'un Magasin" as UC3
+note right of UC3 #LightSkyBlue : PATCH
+usecase "Ajouter un Magasin" as UC4
+note right of UC4 #LightSalmon : POST
+usecase "Retirer un Magasin" as UC5
+note right of UC5 #IndianRed : DELETE
+} 
+ 
+m --> UC1
+m --> UC2 
+ 
+e --> UC3
+e --> UC4
+e --> UC5
+ 
+' Organisation des Cas
+UC1 -right- UC3 #transparent
+UC2 -right- UC3 #transparent
+UC5 -right- UC4 #transparent
+ 
+' Héritage des Acteurs
+m <|-- e
+@enduml
+ 
