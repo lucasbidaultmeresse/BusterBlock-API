@@ -35,13 +35,18 @@ m --> UC1
 m --> UC2
 m --> UC6
 
+g --> UC1
+g --> UC2
 e --> UC6
 e --> UC7
 
+g --> UC1
+g --> UC2
 g --> UC3
 g --> UC4
 g --> UC5
 g --> UC6
+g --> UC7
 
 ' --- Organisation visuelle ---
 UC1 -right- UC3 #transparent
