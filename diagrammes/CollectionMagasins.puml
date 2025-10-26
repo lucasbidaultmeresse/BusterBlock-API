@@ -3,7 +3,8 @@ left to right direction
  
 rectangle "<img:https://cdn-icons-png.flaticon.com/512/3736/3736531.png{scale=0.25}>\nMembre" as m
 rectangle "<img:https://cdn-icons-png.flaticon.com/128/3736/3736509.png{scale=1}>\nEmployé" as e
- 
+rectangle "<img:https://cdn-icons-png.flaticon.com/512/1995/1995574.png{scale=0.25}>\nManager" as g
+
 rectangle "Collections des Magasins" {
 usecase "Chercher un Magasin" as UC1
 note right of UC1 #PaleGreen : GET paramétré
@@ -15,21 +16,34 @@ usecase "Ajouter un Magasin" as UC4
 note right of UC4 #LightSalmon : POST
 usecase "Retirer un Magasin" as UC5
 note right of UC5 #IndianRed : DELETE
+usecase "Filtrer les Magasins selon la Disponibilité d’un Film" as UC6
+note right of UC6 #PaleGreen : GET filtré (par disponibilité)
+usecase "Gérer l’Inventaire par Magasin" as UC7
+note right of UC7 #LightSkyBlue : PATCH / POST / DELETE selon action
 } 
  
 m --> UC1
 m --> UC2 
- 
+m --> UC6
+
 e --> UC3
 e --> UC4
 e --> UC5
- 
+e --> UC6
+e --> UC7
+
+g --> UC6
+g --> UC7
+
 ' Organisation des Cas
 UC1 -right- UC3 #transparent
 UC2 -right- UC3 #transparent
 UC5 -right- UC4 #transparent
- 
+UC6 -down- UC2 #transparent
+UC7 -right- UC5 #transparent
+
 ' Héritage des Acteurs
 m <|-- e
+e <|-- g
 @enduml
  
