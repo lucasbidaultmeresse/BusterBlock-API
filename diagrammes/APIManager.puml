@@ -11,7 +11,7 @@ rectangle "Accès Manager (BusterBlock API)" {
   manager --> (Modifier la location / disponibilité)
   manager --> (Modifier/Ajouter/Supprimer l’item)
   manager --> (Manipuler les abonnements)
-  employee --> (Consulter un magasin)
-  employee --> (Rechercher un magasin)
-  employee --> (Filtrer la recherche d'un magasin)
+  manager  --> (Consulter un magasin)
+  manager  --> (Rechercher un magasin)
+  manager  --> (Filtrer la recherche d'un magasin)
 }
