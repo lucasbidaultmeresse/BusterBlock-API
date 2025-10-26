@@ -7,4 +7,7 @@ rectangle "Accès Employé (BusterBlock API)" {
   employee --> (Consulter le répertoire des médias)
   employee --> (Rechercher des items)
   employee --> (Modifier la location / disponibilité)
+  employee --> (Consulter un magasin)
+  employee --> (Rechercher un magasin)
+  employee --> (Filtrer la recherche d'un magasin)
 }
