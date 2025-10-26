@@ -9,4 +9,7 @@ rectangle "Accès Membre (BusterBlock API)" {
   member --> (Location des items)
   member --> (Retour des items)
   member --> (Ré-inscription / Gestion Abonnement)
+  member  --> (Consulter un magasin)
+  member  --> (Rechercher un magasin)
+  member  --> (Filtrer la recherche d'un magasin)
 }
