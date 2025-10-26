@@ -10,4 +10,5 @@ rectangle "Accès Employé (BusterBlock API)" {
   employee --> (Consulter un magasin)
   employee --> (Rechercher un magasin)
   employee --> (Filtrer la recherche d'un magasin)
+  employee --> (Gérer l’inventaire par magasin)
 }
