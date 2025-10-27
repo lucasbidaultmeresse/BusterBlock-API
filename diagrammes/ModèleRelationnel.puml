@@ -11,7 +11,7 @@ entity "**Magasins**" as Mag {
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> nom: VARCHAR(255)
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> adresse: VARCHAR(255)
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> telephone: VARCHAR(255)
-<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> status: VARCHAR(255)
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> status: BOOLEAN
 }
 
 entity "**Films**" as Fil {
@@ -21,14 +21,15 @@ entity "**Films**" as Fil {
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> titre: VARCHAR(100)
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> genre: VARCHAR(50)
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> resume: TEXT
-<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> disponible: BOOLEAN
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> nbr_exemplaire_disponible: INT
 }
 
 entity "**Locations**" as Loc {
 <img:https://emojis.wiki/emoji-pics/facebook/key-facebook.png{scale=0.075}> id: INT
 --
 <img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> id_membre: INT
-<img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> id_film: IN
+<img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> id_film: INT
+<img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> id_magasin: INT
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> date_location: TIMESTAMP
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> date_retour: TIMESTAMP
 }
@@ -39,7 +40,6 @@ entity "**Membres**" as Mem {
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> nom: VARCHAR(255)
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> prenom: VARCHAR(255)
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> courriel: VARCHAR(255)
-<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> mot_de_passe: VARCHAR(255)
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> abonnement_valide: BOOLEAN
 }
  
