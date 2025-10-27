@@ -51,16 +51,12 @@ CREATE TABLE Locations (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_membre INT NOT NULL,
     id_film INT NOT NULL,
-    id_magasin INT NOT NULL,
     date_location TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     date_retour TIMESTAMP NOT NULL,
     FOREIGN KEY (id_membre) REFERENCES Membres(id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
     FOREIGN KEY (id_film) REFERENCES Films(id)
-        ON DELETE RESTRICT
-        ON UPDATE CASCADE,
-    FOREIGN KEY (id_magasin) REFERENCES Magasins(id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE
 );
