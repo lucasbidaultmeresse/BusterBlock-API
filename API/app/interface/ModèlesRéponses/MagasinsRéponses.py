@@ -5,4 +5,4 @@ class MagasinRéponse(BaseModel):
     nom: str
     adresse: str
     teléphone: str
-    statut: str
+    statut: bool
