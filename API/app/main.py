@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.Interface.Routeurs import MagasinsRouteur, FilmsRouteur
+from app.interface.Routeurs import FilmsRouteur
 
 app = FastAPI()
 
@@ -8,5 +8,4 @@ app = FastAPI()
 def root():
     return {"message": "Got our container to work"}
 
-app.include_router(MagasinsRouteur.router)
-app.include_router(FilmsRouteur.router)
+app.include_router(FilmsRouteur.router, prefix="/films", tags=["Films"])

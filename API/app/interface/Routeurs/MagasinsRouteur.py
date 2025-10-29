@@ -1,2 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from app.Interface.ModèlesRéponses.ModèlesRéponses import ModèleRéponse
+from app.interface.ModèlesRéponses import MagasinsRéponses
+
+
+router = APIRouter()
