@@ -1,2 +1,2 @@
 from fastapi import APIRouter, HTTPException
-from app.Interface.ModèlesRéponses.FilmsRéponse import FilmsRéponse
+from app.Interface.ModèlesRéponses.FilmsRéponses import FilmsRéponse
