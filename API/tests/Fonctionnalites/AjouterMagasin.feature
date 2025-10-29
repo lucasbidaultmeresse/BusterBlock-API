@@ -1,4 +1,5 @@
-Feature: Ajouter un magasin
+# language: fr
+Fonctionnalité: Ajouter un magasin
 
   En tant que manager, je veux ajouter un magasin,
   afin d’augmenter le réseau de distribution et gérer de nouveaux stocks.
