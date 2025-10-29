@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException, Header
 
 router = APIRouter()
 
+#donnees utilisees
 magasins = {1: {"nom": "Magasin 1", "actif": True},
             2: {"nom": "Magasin 2", "actif": True}}
 
@@ -18,3 +19,4 @@ async def supprimer_magasin(magasin_id: int, x_user_role: str | None = Header(No
 
     del magasins[magasin_id]
     return {"message": "Magasin supprimé"}
+
