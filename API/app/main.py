@@ -9,4 +9,3 @@ def root():
     return {"message": "Got our container to work"}
 
 app.include_router(MagasinsRouteur.router)
-app.include_router(FilmsRouteur.router)
