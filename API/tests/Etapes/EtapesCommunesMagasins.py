@@ -28,7 +28,7 @@ def documenterMagasinInexistant(id_magasin):
 
 def validerInformationsMagasin(magasinAttendu, magasinReçu):
     """Compare les champs importants du magasin attendu et reçu."""
-    champs = ["id", "nom", "adresse", "telephone", "statut"]
+    champs = ["id", "nom", "adresse", "telephone", "status"]
     for champ in champs:
         attendu = getattr(magasinAttendu, champ)
         reçu = magasinReçu[champ]
