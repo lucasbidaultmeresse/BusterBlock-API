@@ -1,6 +1,8 @@
 from fastapi import APIRouter, HTTPException, status, Response
 from app.Interface.ModelesReponses.MagasinsReponses import MagasinReponse
 from fastapi.responses import JSONResponse
+from typing import List, Union
+from fastapi import Query
 
 routeur = APIRouter(prefix="/magasins", tags=["magasins"])
 
@@ -77,9 +79,41 @@ magasins = [
     )
 ]
 
+# Recherche par ID
 @routeur.get("/{magasin_id}", response_model=MagasinReponse)
 def obtenirMagasinParID(magasin_id: int):
     for magasin in magasins:
         if magasin.id == magasin_id:
             return magasin
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Magasin inexistant ou introuvable")
+
+# Recherche par nom, adresse ou critère général ---
+@routeur.get("/", response_model=Union[MagasinReponse, List[MagasinReponse], dict])
+def rechercherMagasins(
+    nom: str = Query(None, description="Nom exact du magasin"),
+    adresse: str = Query(None, description="Texte partiel dans l'adresse"),
+    q: str = Query(None, description="Nom ou adresse contenant le critère général")
+):
+    # Recherche par nom exact retourne un dictionnaire si trouvé
+    if nom:
+        for magasin in magasins:
+            if magasin.nom.lower() == nom.lower():
+                return magasin
+        return {"resultat": [], "message": "Aucun magasin ne correspond à la recherche"}
+
+    # Recherche par adresse partielle
+    if adresse:
+        resultats = [magasin for magasin in magasins if adresse.lower() in magasin.adresse.lower()]
+        if resultats:
+            return resultats
+        return {"resultat": [], "message": "Aucun magasin ne correspond à la recherche"}
+
+    # Recherche par critère général
+    if q:
+        resultats = [magasin for magasin in magasins if q.lower() in magasin.nom.lower() or q.lower() in magasin.adresse.lower()]
+        if resultats:
+            return resultats
+        return {"resultat": [], "message": "Aucun magasin ne correspond à la recherche"}
+
+    # Aucun paramètre retourne tous les magasins
+    return magasins

@@ -5,5 +5,5 @@ class FilmReponse(BaseModel):
     id_magasin: int
     titre: str
     genre: str
-    resumé: str
+    resume: str
     disponibilite: bool

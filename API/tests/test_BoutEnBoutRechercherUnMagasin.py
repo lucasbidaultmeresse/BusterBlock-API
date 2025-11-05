@@ -22,7 +22,7 @@ def trouverMagasinParId(id_magasin):
 
 @when(parsers.parse('je recherche le magasin avec l\'identifiant {id_magasin:d}'), target_fixture="reponse")
 def rechercherMagasinParId(id_magasin):
-    return client.get(f"/magasins?id={id_magasin}")
+    return client.get(f"/magasins/{id_magasin}")
 
 @then("le code de retour est 200")
 def verifierCode200(reponse):
@@ -31,8 +31,8 @@ def verifierCode200(reponse):
 @then("la réponse contient les informations du magasin (id, nom, adresse, téléphone, statut)")
 def verifierInformationsMagasin(reponse, magasin):
     data = reponse.json()
-    assert len(data) == 1
-    validerInformationsMagasin(magasin, data[0])
+    #assert len(data) == 1
+    validerInformationsMagasin(magasin, data)
 
 # --- SCÉNARIO 2 : Recherche par nom ---
 @given(parsers.parse('un magasin existant portant le nom "{nom}"'), target_fixture="magasin")
