@@ -1,8 +1,8 @@
 from pydantic import BaseModel
 
-class MagasinRéponse(BaseModel):
+class MagasinReponse(BaseModel):
     id: int
     nom: str
     adresse: str
-    teléphone: str
+    telephone: str
     statut: bool
