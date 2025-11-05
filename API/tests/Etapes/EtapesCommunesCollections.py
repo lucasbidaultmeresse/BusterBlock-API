@@ -1,10 +1,10 @@
 from pytest_bdd import then, parsers
 
-@then(parsers.parse("le code de retour est {code:d}"))
-def verifierCodeRetour(reponse, code):
-    assert reponse.status_code == code
+@then(parsers.parse("Le code de retour est {code:d}"))
+def verifierCodeRetour(réponse, code):
+    assert réponse.status_code == code
 
-@then(parsers.parse("le message d'erreur indique \"{message}\""))
-def verifierMessageErreur(reponse, message):
-    donnees = reponse.json()
-    assert message in donnees.get("detail", "").lower()
+@then(parsers.parse("Le message d'erreur est \"{message}\""))
+def verifierMessageErreur(réponse, message):
+    données = réponse.json()
+    assert message in données.get("detail", "").lower()
