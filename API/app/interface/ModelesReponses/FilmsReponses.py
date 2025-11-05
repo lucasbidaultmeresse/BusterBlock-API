@@ -6,4 +6,4 @@ class FilmReponse(BaseModel):
     titre: str
     genre: str
     resume: str
-    disponibilite: bool
+    nbr_exemplaires_disponible: int

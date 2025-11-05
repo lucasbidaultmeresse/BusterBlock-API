@@ -12,8 +12,8 @@ Fonctionnalité: Rechercher un magasin
     Et la réponse contient les informations du magasin (id, nom, adresse, téléphone, statut)
 
   Scénario: Rechercher un magasin par son nom
-    Étant donné un magasin existant portant le nom "VidéoMax Montréal"
-    Lorsque je recherche le magasin par le nom "VidéoMax Montréal"
+    Étant donné un magasin existant portant le nom "BusterBlock Montréal"
+    Lorsque je recherche le magasin par le nom "BusterBlock Montréal"
     Alors le code de retour est 200
     Et la réponse contient les informations du magasin (id, nom, adresse, téléphone, statut)
 
@@ -24,8 +24,8 @@ Fonctionnalité: Rechercher un magasin
     Et la réponse contient la liste des magasins correspondants avec leurs informations (id, nom, adresse, téléphone, statut)
 
   Scénario: Rechercher un magasin avec un critère inexistant
-    Étant donné qu'aucun magasin ne correspond au critère "Rouyn-Noranda"
-    Lorsque je recherche un magasin avec le critère inexistant "Rouyn-Noranda"
+    Étant donné qu'aucun magasin ne correspond au critère "BusterBlock Alma"
+    Lorsque je recherche un magasin avec le critère inexistant "BusterBlock Alma"
     Alors le code de retour est 200
     Et la réponse est une liste vide
     Et le message indique "Aucun magasin ne correspond à la recherche"
