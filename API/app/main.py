@@ -6,7 +6,7 @@ app = FastAPI()
 
 @app.get("/")
 def root():
-    return {"message": "Got our container to work"}
+    return {"Magasins" : MagasinsRouteur.magasins}
 
 app.include_router(MagasinsRouteur.router)
-app.include_router(FilmsRouteur.router)
+# app.include_router(FilmsRouteur.router)
