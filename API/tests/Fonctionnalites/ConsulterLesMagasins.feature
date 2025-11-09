@@ -11,7 +11,7 @@ Fonctionnalité: Consultation de la liste des magasins
     Alors le système retourne tous les magasins avec leurs informations (id, nom, adresse, téléphone, status)
 
   Scénario: Consulter la liste lorsqu'aucun magasin n'existe
-    Étant donné qu'il n'existe aucun magasin
+    Étant donné qu il n existe aucun magasin
     Quand l'utilisateur demande la liste des magasins
     Alors le système retourne une liste vide
     Et un message indiquant qu'aucun magasin n'est disponible
@@ -20,4 +20,4 @@ Fonctionnalité: Consultation de la liste des magasins
     Étant donné un utilisateur non-authentifié
     Quand il consulte la liste des magasins
     Alors l'accès est possible avec un statut 200 OK si la liste est publique
-    Sinon le système renvoie un statut 401 Unauthorized
+    Et le système renvoie un statut 401 Unauthorized si la liste est protégée
