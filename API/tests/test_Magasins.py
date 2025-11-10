@@ -1,5 +1,6 @@
 from fastapi.testclient import TestClient
 import pytest
+from app.Interface.ModelesReponses.MagasinsReponses import MagasinReponse
 from app.main import app
 from pytest_bdd import scenarios, given, when, then
 from pathlib import Path

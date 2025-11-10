@@ -1,9 +1,9 @@
 from pydantic import BaseModel
 
-class FilmRéponse(BaseModel):
+class FilmReponse(BaseModel):
     id: int
     id_magasin: int
     titre: str
     genre: str
-    resumé: str
-    disponibilité: bool
+    resume: str
+    nbr_exemplaires_disponible: int
