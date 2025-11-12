@@ -20,7 +20,7 @@ scenarios(str(chemin_ajouter))
 def manager():
     return {"X-User-Role": "manager"}
 
-@given("un utilisateur qui n’est pas manager", target_fixture="headers")
+@given("un utilisateur qui n'est pas manager", target_fixture="headers")
 def utilisateur_normal():
     return {"X-User-Role": "user"}
 
@@ -50,7 +50,7 @@ def supprimer_magasin_inexistant(headers):
 def verifier_magasin_supprime(réponse):
     assert réponse.status_code == 200
 
-@then("le système refuse l’opération")
+@then("le système refuse l'opération")
 def verifier_operation_refuse(réponse):
     assert réponse.status_code in (403, 409)
 
@@ -80,7 +80,7 @@ def ajouter_magasin_invalide(headers):
     }
     return client.post("/magasin/ajouter_un_Magasin", json=payload, headers=headers)
 
-@when("il tente d’ajouter un magasin", target_fixture="réponse")
+@when("il tente d'ajouter un magasin", target_fixture="réponse")
 def utilisateur_non_manager(headers):
     payload = {
         "id": 1,
@@ -101,11 +101,11 @@ def verifier_magasin_enregistre(réponse):
     assert data["telephone"] == "5141234567"
     assert data["statut"] == "ouvert"
 
-@then("le système refuse l’ajout")
+@then("le système refuse l'ajout")
 def verifier_magasin_refuse(réponse):
     assert réponse.status_code == 400
 
-@then("le système refuse l’opération")
+@then("le système refuse l'opération")
 def verifier_role_refuse(réponse):
     assert réponse.status_code == 403
 
@@ -129,6 +129,6 @@ def verifier_code_409(réponse):
 def verifier_code_404(réponse):
     assert réponse.status_code == 404
 
-@then("il renvoie un message d’erreur 400")
+@then("il renvoie un message d'erreur 400")
 def verifier_message_400(réponse):
     assert réponse.status_code == 400
