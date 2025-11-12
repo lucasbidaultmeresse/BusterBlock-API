@@ -1,4 +1,4 @@
-version: '3.8'
+#version: '3.8'
 
 services:
   api:
@@ -10,7 +10,7 @@ services:
     depends_on:
       - db
     volumes:
-      - ./app:/app
+      - ./app:/code/app
     environment:
 
       DB_HOST: db
