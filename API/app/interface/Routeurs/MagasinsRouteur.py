@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from fastapi import APIRouter, HTTPException, status, Response
+from fastapi import APIRouter, HTTPException, status, Response, Header
 from app.Interface.ModelesReponses.MagasinsReponses import MagasinReponse
 from fastapi.responses import JSONResponse
 from typing import List, Union
@@ -176,3 +176,19 @@ async def modifier_magasin(
 
     del magasins[magasin_id]
     return {"message": "Magasin supprimé"}
+
+
+
+@routeur.post("/magasin/ajouter_un_Magasin", response_model=MagasinReponse,status_code=201)
+async def ajouter_magasin(
+    magasin: MagasinReponse,
+    x_user_role: str | None = Header(None)
+):
+
+    if x_user_role != "manager":
+        raise HTTPException(status_code=403, detail="Opération interdite")
+
+    if not magasin.nom or not magasin.adresse or not magasin.telephone or not magasin.statut:
+        raise HTTPException(status_code=400, detail="Champs invalides")
+
+    return magasin
