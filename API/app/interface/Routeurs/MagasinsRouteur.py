@@ -1,3 +1,4 @@
+from pydantic import BaseModel
 from fastapi import APIRouter, HTTPException, status, Response
 from app.Interface.ModelesReponses.MagasinsReponses import MagasinReponse
 from fastapi.responses import JSONResponse
@@ -107,3 +108,71 @@ def obtenir_liste_magasins_publique(est_publique: bool = True):
         return {"message": "Aucun magasin n'est disponible actuellement", "magasins": []}
 
     return magasins
+
+# Recherche par ID
+@routeur.get("/{magasin_id}", response_model=MagasinReponse)
+def obtenirMagasinParID(magasin_id: int):
+    for magasin in magasins:
+        if magasin.id == magasin_id:
+            return magasin
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Magasin inexistant ou introuvable")
+
+# Recherche par nom, adresse ou critère général ---
+@routeur.get("/", response_model=Union[MagasinReponse, List[MagasinReponse], dict])
+def rechercherMagasins(
+    nom: str = Query(None, description="Nom exact du magasin"),
+    adresse: str = Query(None, description="Texte partiel dans l'adresse"),
+    q: str = Query(None, description="Nom ou adresse contenant le critère général")
+):
+    # Recherche par nom exact retourne un dictionnaire si trouvé
+    if nom:
+        for magasin in magasins:
+            if magasin.nom.lower() == nom.lower():
+                return magasin
+        return {"resultat": [], "message": "Aucun magasin ne correspond à la recherche"}
+
+    # Recherche par adresse partielle
+    if adresse:
+        resultats = [magasin for magasin in magasins if adresse.lower() in magasin.adresse.lower()]
+        if resultats:
+            return resultats
+        return {"resultat": [], "message": "Aucun magasin ne correspond à la recherche"}
+
+    # Recherche par critère général
+    if q:
+        resultats = [magasin for magasin in magasins if q.lower() in magasin.nom.lower() or q.lower() in magasin.adresse.lower()]
+        if resultats:
+            return resultats
+        return {"resultat": [], "message": "Aucun magasin ne correspond à la recherche"}
+
+    # Aucun paramètre retourne tous les magasins
+    return magasins
+
+
+# Modification
+class MagasinModification(BaseModel):
+    nom: str
+    adresse: str
+    telephone: str
+    statut: str
+
+@routeur.put("/magasin/{magasin_id}")
+async def modifier_magasin(
+    magasin_id: int,
+    modifications: MagasinModification,
+    x_user_role: str | None = Header(None)
+):
+    if x_user_role != "manager":
+        raise HTTPException(status_code=403, detail="Non autorisé")
+
+    if magasin_id not in magasins:
+        raise HTTPException(status_code=404, detail="Magasin non trouvé")
+
+    if not modifications.nom or not modifications.adresse:
+        raise HTTPException(status_code=400, detail="Informations invalides")
+
+    magasins[magasin_id] = modifications.dict()
+    return {"message": "Magasin modifié", "magasin": magasins[magasin_id]}
+
+    del magasins[magasin_id]
+    return {"message": "Magasin supprimé"}

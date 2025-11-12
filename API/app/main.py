@@ -9,4 +9,4 @@ def root():
     return {"Magasins" : MagasinsRouteur.magasins}
 
 app.include_router(MagasinsRouteur.routeur)
-# app.include_router(FilmsRouteur.router)
+# app.include_router(FilmsRouteur.routeur)
