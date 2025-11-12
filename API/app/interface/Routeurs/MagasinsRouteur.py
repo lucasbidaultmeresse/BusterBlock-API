@@ -1,8 +1,11 @@
+
+from pydantic import BaseModel
 from fastapi import APIRouter, HTTPException, status, Response
 from app.Interface.ModelesReponses.MagasinsReponses import MagasinReponse
 from fastapi.responses import JSONResponse
 from typing import List, Union
 from fastapi import Query
+
 
 routeur = APIRouter(prefix="/magasins", tags=["magasins"])
 
@@ -119,16 +122,30 @@ def rechercherMagasins(
     return magasins
 
 
-@router.delete("/magasin/{magasin_id}")
-async def supprimer_magasin(magasin_id: int, x_user_role: str | None = Header(None)):
+
+class MagasinModification(BaseModel):
+    nom: str
+    adresse: str
+    telephone: str
+    statut: str
+
+@router.put("/magasin/{magasin_id}")
+async def modifier_magasin(
+    magasin_id: int,
+    modifications: MagasinModification,
+    x_user_role: str | None = Header(None)
+):
     if x_user_role != "manager":
         raise HTTPException(status_code=403, detail="Non autorisé")
 
     if magasin_id not in magasins:
         raise HTTPException(status_code=404, detail="Magasin non trouvé")
 
-    if magasin_id == 2:
-        raise HTTPException(status_code=409, detail="Magasin lié à inventaire actif")
+    if not modifications.nom or not modifications.adresse:
+        raise HTTPException(status_code=400, detail="Informations invalides")
+
+    magasins[magasin_id] = modifications.dict()
+    return {"message": "Magasin modifié", "magasin": magasins[magasin_id]}
 
     del magasins[magasin_id]
     return {"message": "Magasin supprimé"}
