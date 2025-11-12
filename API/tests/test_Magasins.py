@@ -10,7 +10,7 @@ client = TestClient(app)
 chemin_scenarios = Path(__file__).parent / "Fonctionnalites" / "SupprimerMagasin.feature"
 scenarios(str(chemin_scenarios))
 
-
+#Les recits
 @given("un manager", target_fixture="headers")
 def manager():
     return {"X-User-Role": "manager"}
