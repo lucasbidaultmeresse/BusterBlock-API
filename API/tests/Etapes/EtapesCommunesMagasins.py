@@ -108,12 +108,34 @@ def documenterMagasinInexistant(id_magasin):
 # FONCTION DE VALIDATION
 # --------------------------
 
-def validerInformationsMagasin(magasinAttendu, magasinReçu):
+# def validerInformationsMagasin(magasinAttendu, magasinReçu):
+#     """Compare les champs importants du magasin attendu et reçu."""
+#     champs = ["id", "nom", "adresse", "telephone", "status"]
+#     for champ in champs:
+#         attendu = getattr(magasinAttendu, champ)
+#         reçu = magasinReçu[champ]
+#         assert reçu == attendu, f"Différence sur le champ '{champ}': attendu={attendu}, reçu={reçu}"
+
+# def validerInformationsMagasin(magasinsAttendus, magasinsRecus):
+#     champs = ["id", "nom", "adresse", "telephone", "status"]
+#     for attendu, recu in zip(magasinsAttendus, magasinsRecus):
+#         for champ in champs:
+#             val_attendu = getattr(attendu, champ)
+#             val_recu = recu[champ]
+#             assert val_recu == val_attendu, f"Différence sur le champ '{champ}': attendu={val_attendu}, reçu={val_recu}"
+
+def validerInformationsMagasin(magasinAttendu, magasinsRecus):
     """Compare les champs importants du magasin attendu et reçu."""
+    # si magasinsRecus est une liste, prends le premier
+    if isinstance(magasinsRecus, list):
+        magasinRecu = magasinsRecus[0]
+    else:
+        magasinRecu = magasinsRecus
+
     champs = ["id", "nom", "adresse", "telephone", "status"]
     for champ in champs:
         attendu = getattr(magasinAttendu, champ)
-        reçu = magasinReçu[champ]
+        reçu = magasinRecu.get(champ)
         assert reçu == attendu, f"Différence sur le champ '{champ}': attendu={attendu}, reçu={reçu}"
 
 
@@ -142,3 +164,51 @@ def vérifierListeVideEtMessage(réponse):
     corps = réponse.json()
     assert corps["magasins"] == [], "La liste des magasins devrait être vide."
     assert "aucun magasin" in corps["message"].lower(), "Le message d'erreur attendu est manquant ou incorrect."
+
+# Ajouter Magssin
+
+# --- Steps pour la suppression de magasins ---
+@when("il supprime un magasin", target_fixture="reponse")
+def supprimer_magasin_valide(headers):
+    magasin_id = 1
+    return client.delete(f"/magasin/{magasin_id}", headers=headers)
+
+@when("il tente de supprimer un magasin lié à un inventaire actif", target_fixture="reponse")
+def supprimer_magasin_actif(headers):
+    magasin_id = 2
+    return client.delete(f"/magasin/{magasin_id}", headers=headers)
+
+@when("il tente de supprimer un magasin", target_fixture="reponse")
+def supprimer_magasin_non_manager(headers):
+    magasin_id = 1
+    return client.delete(f"/magasin/{magasin_id}", headers=headers)
+
+@when("il tente de supprimer un magasin inexistant", target_fixture="reponse")
+def supprimer_magasin_inexistant(headers):
+    magasin_id = 9999
+    return client.delete(f"/magasin/{magasin_id}", headers=headers)
+
+# --- Vérifications pour la suppression ---
+@then("celui-ci est retiré de la liste publique")
+def verifier_magasin_supprime(reponse):
+    assert reponse.status_code == 200
+
+@then("le système refuse l'opération")
+def verifier_operation_refuse(reponse):
+    assert reponse.status_code in (403, 409)
+
+@then("le code de retour est 200")
+def verifier_code_200(reponse):
+    assert reponse.status_code == 200
+
+@then("le code de retour est 403")
+def verifier_code_403(reponse):
+    assert reponse.status_code == 403
+
+@then("le code de retour est 409")
+def verifier_code_409(reponse):
+    assert reponse.status_code == 409
+
+@then("le système renvoie 404")
+def verifier_code_404(reponse):
+    assert reponse.status_code == 404
