@@ -1,4 +1,4 @@
-from app.Interface.ModèlesRéponses.MagasinsRéponses import MagasinRéponse
+from app.interface.ModèlesRéponses.MagasinsRéponses import MagasinRéponse
 
 magasins = [
     MagasinRéponse(

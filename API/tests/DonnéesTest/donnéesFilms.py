@@ -1,4 +1,4 @@
-from app.Interface.ModèlesRéponses.FilmsRéponses import FilmRéponse
+from app.interface.ModèlesRéponses.FilmsRéponses import FilmRéponse
 
 films = [
     FilmRéponse(
