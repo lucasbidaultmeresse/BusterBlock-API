@@ -3,16 +3,16 @@ from fastapi.testclient import TestClient
 from pytest_bdd import scenarios, given, when, then, parsers
 from app.main import app
 from tests.DonneesTest.donneesMagasins import magasins
-from tests.Etapes.EtapesCommunesCollections import *
-from tests.Etapes.EtapesCommunesMagasins import *
+from tests.Etapes.EtapesCommunesMagasins import validerInformationsMagasin
 
 client = TestClient(app)
 
-# Charger le fichier .feature correspondant
 cheminScenarios = Path(__file__).parent / "Fonctionnalites" / "RechercherUnMagasin.feature"
 scenarios(str(cheminScenarios))
 
-# --- SCÉNARIO 1 : Recherche par identifiant ---
+# -----------------------------
+# SCÉNARIO 1 : Recherche par identifiant
+# -----------------------------
 @given(parsers.parse('un magasin existant avec l\'identifiant {id_magasin:d}'), target_fixture="magasin")
 def trouverMagasinParId(id_magasin):
     for magasin in magasins:
@@ -31,10 +31,14 @@ def verifierCode200(reponse):
 @then("la réponse contient les informations du magasin (id, nom, adresse, téléphone, statut)")
 def verifierInformationsMagasin(reponse, magasin):
     data = reponse.json()
-    # assert len(data) == 1
-    validerInformationsMagasin(magasin, data)
+    resultats = data.get("resultat", [])
+    assert len(resultats) == 1, "Un seul magasin doit être retourné"
+    validerInformationsMagasin(magasin, resultats[0])
 
-# --- SCÉNARIO 2 : Recherche par nom ---
+
+# -----------------------------
+# SCÉNARIO 2 : Recherche par nom
+# -----------------------------
 @given(parsers.parse('un magasin existant portant le nom "{nom}"'), target_fixture="magasin")
 def trouverMagasinParNom(nom):
     for magasin in magasins:
@@ -46,10 +50,20 @@ def trouverMagasinParNom(nom):
 def rechercherMagasinParNom(nom):
     return client.get(f"/magasins?nom={nom}")
 
-# --- SCÉNARIO 3 : Recherche par caractères d’adresse ---
+@then("la réponse contient les informations du magasin (id, nom, adresse, téléphone, statut)")
+def verifierMagasinParNom(reponse, magasin):
+    data = reponse.json()
+    resultats = data.get("resultat", [])
+    assert len(resultats) == 1, "Un seul magasin doit être retourné"
+    validerInformationsMagasin(magasin, resultats[0])
+
+
+# -----------------------------
+# SCÉNARIO 3 : Recherche par texte d’adresse
+# -----------------------------
 @given(parsers.parse('des magasins contenant "{texte}" dans leur adresse'), target_fixture="magasins_adresse")
 def trouverMagasinsParAdresse(texte):
-    return [magasin for magasin in magasins if texte.lower() in magasin.adresse.lower()]
+    return [m for m in magasins if texte.lower() in m.adresse.lower()]
 
 @when(parsers.parse('je recherche un magasin contenant "{texte}" dans son adresse'), target_fixture="reponse")
 def rechercherMagasinParAdresse(texte):
@@ -58,46 +72,34 @@ def rechercherMagasinParAdresse(texte):
 @then("la réponse contient la liste des magasins correspondants avec leurs informations (id, nom, adresse, téléphone, statut)")
 def verifierListeMagasinsParAdresse(reponse, magasins_adresse):
     data = reponse.json()
-    # assert len(data) == len(magasins_adresse)
-    # for i in range(len(magasins_adresse)):
-    #     validerInformationsMagasin(magasins_adresse[i], data[i])
-    # filtre les magasins de la réponse qui correspondent vraiment aux adresses attendues
-    data_filtrée = [m for m in data if any(mag.adresse == m["adresse"] for mag in magasins_adresse)]
-    assert len(data_filtrée) == len(magasins_adresse)
-    for i in range(len(magasins_adresse)):
-        validerInformationsMagasin(magasins_adresse[i], data_filtrée[i])
+    resultats = data.get("resultat", [])
+    assert len(resultats) == len(magasins_adresse), "Le nombre de magasins retournés doit correspondre"
+    for idx, magasin in enumerate(magasins_adresse):
+        validerInformationsMagasin(magasin, resultats[idx])
 
-# --- SCÉNARIO 4 : Recherche avec un critère inexistant ---
+
+# -----------------------------
+# SCÉNARIO 4 : Recherche avec un critère inexistant
+# -----------------------------
 @given(parsers.parse('aucun magasin ne correspond au critère "{critere}"'))
 def verifierCritereInexistant(critere):
     assert all(
-        critere.lower() not in magasin.nom.lower()
-        and critere.lower() not in magasin.adresse.lower()
-        for magasin in magasins
+        critere.lower() not in m.nom.lower()
+        and critere.lower() not in m.adresse.lower()
+        for m in magasins
     )
 
 @when(parsers.parse('je recherche un magasin avec le critère inexistant "{critere}"'), target_fixture="reponse")
 def rechercherMagasinCritereInexistant(critere):
-    return client.get(f"/magasins?q={critere}")
+    return client.get(f"/magasins?nom={critere}")
 
-# @then("la réponse est une liste vide")
-# def verifierListeVide(reponse):
-#     data = reponse.json()
-#     assert data["resultat"] == []
-
-# @then('le message indique "Aucun magasin ne correspond à la recherche"')
-# def verifierMessageAucunMagasin(reponse):
-#     data = reponse.json()
-#     assert "Aucun magasin ne correspond à la recherche" in data["message"]
-
-@then("la réponse est une liste vide")
+@then("le résultat est une liste vide")
 def verifierListeVide(reponse):
     data = reponse.json()
-    assert isinstance(data, list)
-    assert len(data) == 0
+    resultats = data.get("resultat", [])
+    assert resultats == [], "La liste doit être vide"
 
 @then('le message indique "Aucun magasin ne correspond à la recherche"')
 def verifierMessageAucunMagasin(reponse):
     data = reponse.json()
-    # certains endpoints n'ont pas de "message", donc vérifie d'abord que c'est vide
-    assert len(data) == 0
+    assert data.get("message") == "Aucun magasin ne correspond à la recherche"
