@@ -1,5 +1,6 @@
 # language: fr
 Fonctionnalité: Supprimer un magasin
+
   En tant que manager, je veux supprimer un magasin qui n'est plus actif
   afin de maintenir la cohérence du catalogue et éviter que des films soient associés à un magasin fermé.
 
@@ -14,7 +15,7 @@ Fonctionnalité: Supprimer un magasin
     Alors le système refuse l'opération avec le code 409
 
   Scénario: Supprimer un magasin sans rôle manager
-    Étant donné un utilisateur qui n’est pas manager
+    Étant donné un utilisateur qui n'est pas manager
     Lorsqu'il tente de supprimer un magasin sans rôle manager
     Alors le système refuse l'opération avec le code 403
 
