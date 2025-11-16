@@ -1,4 +1,4 @@
-#language : fr
+#language: fr
 
 Fonctionnalité: Rechercher un magasin
   En tant qu’utilisateur
@@ -27,5 +27,5 @@ Fonctionnalité: Rechercher un magasin
     Étant donné qu'aucun magasin ne correspond au critère "BusterBlock Alma"
     Lorsque je recherche un magasin avec le critère inexistant "BusterBlock Alma"
     Alors le code de retour est 200
-    Et la réponse est une liste vide
+    Et le résultat est une liste vide
     Et le message indique "Aucun magasin ne correspond à la recherche"

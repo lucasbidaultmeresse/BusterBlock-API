@@ -11,7 +11,7 @@ Fonctionnalité: Consultation de la liste des magasins
     Alors le système retourne tous les magasins avec leurs informations (id, nom, adresse, téléphone, status)
 
   Scénario: Consulter la liste lorsqu'aucun magasin n'existe
-    Étant donné qu il n existe aucun magasin
+    Étant donné qu'il n'existe aucun magasin
     Quand l'utilisateur demande la liste des magasins
     Alors le système retourne une liste vide
     Et un message indiquant qu'aucun magasin n'est disponible
