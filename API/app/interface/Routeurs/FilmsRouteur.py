@@ -2,10 +2,13 @@ from fastapi import APIRouter, Query, HTTPException, status, Path
 from typing import List, Optional
 
 from app.film import Film
-from app.dao.films_dao import FilmDAO
+from app.dao.FilmsDao import FilmDAO
+from app.services.FilmsService import FilmService
 
 router = APIRouter()
+
 film_dao = FilmDAO()
+film_service = FilmService(dao=film_dao)
 
 
 @router.get(
@@ -28,7 +31,11 @@ async def chercher_films(
         ),
     ),
 ) -> List[Film]:
-    resultats = film_dao.lister_films(titre=titre, genre=genre, disponible=disponible)
+    resultats = film_service.chercher_films(
+        titre=titre,
+        genre=genre,
+        disponible=disponible,
+    )
     return resultats
 
 
@@ -44,17 +51,16 @@ async def consulter_details_film(
         None, description="ID du magasin pour vérifier la disponibilité."
     ),
 ) -> Film:
-    film = film_dao.obtenir_film_par_id(id_film)
-    if not film:
+
+    film_response = film_service.obtenir_details_film(
+        id_film=id_film,
+        id_magasin=id_magasin,
+    )
+
+    if film_response is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Film avec ID {id_film} non trouvé.",
         )
-
-    film_response = film.model_copy()
-
-    if id_magasin is not None:
-        est_disponible = film_dao.verifier_disponibilite(id_film, id_magasin)
-        film_response.est_disponible_dans_ce_magasin = est_disponible
 
     return film_response
