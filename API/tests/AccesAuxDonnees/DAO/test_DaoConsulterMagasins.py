@@ -1,0 +1,46 @@
+import os
+from pathlib import Path
+from pytest_bdd import scenarios, given, when, then
+from tests.AccesAuxDonnees.DAO.DonneesTest.donneesMagasins import magasins_test
+
+cheminScenarios = Path(__file__).parent / "Fonctionnalites" / "ObtenirMagasins.feature"
+scenarios(str(cheminScenarios))
+
+@given("un jeu de données initial de magasins", target_fixture="attendues")
+def définir_données(magasin_dao):
+    conn = magasin_dao.get_connexion()
+    cur = conn.cursor()
+
+    for magasin in magasins_test:
+        cur.execute("""
+            INSERT INTO station (id, nom, adresse, telephone, status)
+            VALUES (%s, %s, %s, %s, %s)
+        """, (magasin.id, magasin.nom, magasin.adresse, magasin.telephone, magasin.status))
+        
+        # for film in magasin.films:
+            # cur.execute("""
+                # INSERT INTO velo (id, id_magasin, titre, genre, resume, nbr_exemplaires_disponible)
+                # VALUES (%s, %s, %s, %s, %s, %s)
+            # """, (film.id, magasin.id))
+
+    conn.commit()
+    cur.close()
+    conn.close()
+    return magasins_test
+
+@given("un jeu de données vide de magasins")
+def définir_données_vide(magasin_dao):
+    magasin_dao.vider_tables(["magasin", "film"])
+    return []
+
+@when("je récupère tous les magasins", target_fixture="reçues")
+def récupérer_données(magasin_dao):
+    return magasin_dao.obtenir_tous_les_magasins()
+
+@then("la liste des magasins retournée contient tous les magasins")
+def vérifier_liste(attendues, reçues):
+    assert attendues == reçues
+
+@then("la liste des magasins doit être vide")
+def vérifier_vide(reçues):
+    assert reçues == []

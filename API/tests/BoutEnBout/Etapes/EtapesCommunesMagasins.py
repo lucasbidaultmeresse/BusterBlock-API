@@ -166,7 +166,6 @@ def vérifierListeVideEtMessage(réponse):
     assert "aucun magasin" in corps["message"].lower(), "Le message d'erreur attendu est manquant ou incorrect."
 
 # Ajouter Magssin
-
 # --- Steps pour la suppression de magasins ---
 @when("il supprime un magasin", target_fixture="reponse")
 def supprimer_magasin_valide(headers):

@@ -8,7 +8,7 @@ import pytest
 
 client = TestClient(app)
 
-cheminScenarios = Path(__file__).parent / "Fonctionnalites" / "ConsulterLesMagasins.feature"
+cheminScenarios = Path(__file__).parent / ".." / "Fonctionnalites" / "ConsulterLesMagasins.feature"
 scenarios(str(cheminScenarios))
 
 # -----------------------------

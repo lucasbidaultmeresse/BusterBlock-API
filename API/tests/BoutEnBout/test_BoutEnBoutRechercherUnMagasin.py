@@ -3,11 +3,11 @@ from fastapi.testclient import TestClient
 from pytest_bdd import scenarios, given, when, then, parsers
 from app.main import app
 from tests.DonneesTest.donneesMagasins import magasins
-from tests.Etapes.EtapesCommunesMagasins import validerInformationsMagasin
+from tests.BoutEnBout.Etapes.EtapesCommunesMagasins import validerInformationsMagasin
 
 client = TestClient(app)
 
-cheminScenarios = Path(__file__).parent / "Fonctionnalites" / "RechercherUnMagasin.feature"
+cheminScenarios = Path(__file__).parent / ".." / "Fonctionnalites" / "RechercherUnMagasin.feature"
 scenarios(str(cheminScenarios))
 
 # -----------------------------
@@ -78,9 +78,7 @@ def verifierListeMagasinsParAdresse(reponse, magasins_adresse):
         validerInformationsMagasin(magasin, resultats[idx])
 
 
-# -----------------------------
-# SCÉNARIO 4 : Recherche avec un critère inexistant
-# -----------------------------
+# Scénario 4 : Recherche avec un critère inexistant
 @given(parsers.parse('aucun magasin ne correspond au critère "{critere}"'))
 def verifierCritereInexistant(critere):
     assert all(

@@ -6,7 +6,7 @@ from pathlib import Path
 
 client = TestClient(app)
 
-chemin_scenarios = Path(__file__).parent / "Fonctionnalites" / "SupprimerMagasin.feature"
+chemin_scenarios = Path(__file__).parent / ".." / "Fonctionnalites" / "SupprimerMagasin.feature"
 scenarios(str(chemin_scenarios))
 
 # ---------- GIVEN ----------
