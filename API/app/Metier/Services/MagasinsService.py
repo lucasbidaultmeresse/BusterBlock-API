@@ -25,14 +25,14 @@ class MagasinsService:
     def obtenir_par_id(self, magasin_id: int) -> MagasinReponse:
         try:
             magasin = self.dao.obtenir_par_id(magasin_id)
-            return self.convertir(magasin)
+            return self.convertir_magasin_en_reponse(magasin)
         except ValueError as e:
             raise HTTPException(status_code=404, detail=str(e))
 
     def ajouter(self, magasin: Magasin) -> MagasinReponse:
         try:
-            nouveau = self.dao.ajouter(magasin)
-            return self.convertir(nouveau)
+            nouveau = self.dao.ajouter_magasin(magasin)
+            return self.convertir_magasin_en_reponse(nouveau)
         except ValueError as e:
             raise HTTPException(status_code=409, detail=str(e))
 
@@ -40,12 +40,12 @@ class MagasinsService:
         try:
             nouveau.id = magasin_id
             resultat = self.dao.remplacer(magasin_id, nouveau)
-            return self.convertir(resultat)
+            return self.convertir_magasin_en_reponse(resultat)
         except ValueError as e:
             raise HTTPException(status_code=404, detail=str(e))
 
     def retirer(self, magasin_id: int):
         try:
-            self.dao.retirer(magasin_id)
+            self.dao.supprimer(magasin_id)
         except ValueError as e:
             raise HTTPException(status_code=404, detail=str(e))

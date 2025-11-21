@@ -4,15 +4,15 @@ from pytest_bdd import scenarios, given, when, then, parsers
 from app.main import app
 from tests.DonneesTest.donneesMagasins import magasins
 from tests.BoutEnBout.Etapes.EtapesCommunesMagasins import validerInformationsMagasin
+import pytest
+from app.Metier.Services.MagasinsService import MagasinsService
 
 client = TestClient(app)
 
 cheminScenarios = Path(__file__).parent / ".." / "Fonctionnalites" / "RechercherUnMagasin.feature"
 scenarios(str(cheminScenarios))
 
-# -----------------------------
-# SCÉNARIO 1 : Recherche par identifiant
-# -----------------------------
+# Scénario 1 : Recherche par identifiant
 @given(parsers.parse('un magasin existant avec l\'identifiant {id_magasin:d}'), target_fixture="magasin")
 def trouverMagasinParId(id_magasin):
     for magasin in magasins:
@@ -36,9 +36,7 @@ def verifierInformationsMagasin(reponse, magasin):
     validerInformationsMagasin(magasin, resultats[0])
 
 
-# -----------------------------
-# SCÉNARIO 2 : Recherche par nom
-# -----------------------------
+# Scénario 2 : Recherche par nom
 @given(parsers.parse('un magasin existant portant le nom "{nom}"'), target_fixture="magasin")
 def trouverMagasinParNom(nom):
     for magasin in magasins:
@@ -58,9 +56,7 @@ def verifierMagasinParNom(reponse, magasin):
     validerInformationsMagasin(magasin, resultats[0])
 
 
-# -----------------------------
-# SCÉNARIO 3 : Recherche par texte d’adresse
-# -----------------------------
+# Scénario 3 : Recherche par texte d’adresse
 @given(parsers.parse('des magasins contenant "{texte}" dans leur adresse'), target_fixture="magasins_adresse")
 def trouverMagasinsParAdresse(texte):
     return [m for m in magasins if texte.lower() in m.adresse.lower()]

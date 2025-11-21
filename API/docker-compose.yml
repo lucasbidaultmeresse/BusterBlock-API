@@ -11,30 +11,26 @@ services:
       - db
     volumes:
       - ./app:/code/app
-    environment:
-
-      DB_HOST: db
-      DB_NAME: busterblock_db
-      DB_USER: root
-      DB_PASSWORD: root
-      DB_PORT: 3306
+    env_file:
+      - .env
 
 
   db:
     image: mariadb:10.6
     container_name: busterblock_db
     restart: unless-stopped
-    environment:
-      MARIADB_ROOT_PASSWORD: root
-      MARIADB_USER: root 
-      MARIADB_PASSWORD: root
-      MARIADB_DATABASE: busterblock_db
+    env_file:
+      - .env
     ports:
       - "3306:3306"
     volumes:
       - db-data:/var/lib/mysql
-      - ./db_scripts/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
-      - ./db_scripts/02_population.sql:/docker-entrypoint-initdb.d/02_population.sql
+      #- ./docker/bd/busterblock.ldd:/docker-entrypoint-initdb.d/busterblock.ldd:ro
+      #- ./docker/bd/busterblock.lmd:/docker-entrypoint-initdb.d/busterblock.lmd:ro
+      #- ./docker/bd/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      #- ./docker/bd/init_test.sql:/docker-entrypoint-initdb.d/init_test.sql:ro
+      - ./docker/bd/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
 
 volumes:
   db-data:

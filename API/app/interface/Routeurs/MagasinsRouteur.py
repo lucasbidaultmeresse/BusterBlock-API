@@ -5,7 +5,6 @@ from fastapi import APIRouter, HTTPException, status, Response
 from app.Interface.ModelesReponses.MagasinsReponses import MagasinReponse
 from fastapi.responses import JSONResponse
 from typing import List, Union
-from fastapi import Query
 from fastapi import Depends
 from app.Metier.Services.MagasinsService import MagasinsService
 from app.AccesAuxDonnees.DAO.MagasinsDAO import MagasinsDAO
@@ -188,7 +187,7 @@ def supprimer_magasin(magasin_id: int, current_user: User = Depends(get_current_
 #-------------------------------------------------------------------------------------------------
 
 class MagasinsRouteur:
-    def __init__(self, service: MagasinsService):
+    def __init__(self, service: MagasinsService = Depends()):
         self.service = service
         self.routeur = APIRouter(prefix="/magasins", tags=["magasins"])
         self._configurer_routes()
@@ -200,7 +199,8 @@ class MagasinsRouteur:
             return self.service.lister_magasins()
 
         @self.routeur.get("/{magasin_id}", response_model=MagasinReponse)
-        def obtenirMagasinParID(magasin_id: int):
+        def obtenirMagasinParID(magasin_id: int,
+                                service: MagasinsService = Depends(lambda: self.service)):
             # for magasin in magasins:
             #     if magasin.id == magasin_id:
             #         return magasin

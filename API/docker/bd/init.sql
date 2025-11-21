@@ -13,6 +13,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 
 SOURCE /docker-entrypoint-initdb.d/busterblock.ldd;
 SOURCE /docker-entrypoint-initdb.d/busterblock.lmd;
+SOURCE /docker-entrypoint-initdb.d/schema.sql;
 
 SET FOREIGN_KEY_CHECKS = 1;
 

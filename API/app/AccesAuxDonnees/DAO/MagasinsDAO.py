@@ -15,8 +15,8 @@ class MagasinsDAO(BaseDAO):
 
         cur.execute("""
             SELECT m.id, m.nom, m.adresse, m.telephone, m.status
-            FROM magasin m
-            JOIN film f ON f.id_magasin = m.id
+            FROM magasins m
+            LEFT JOIN films f ON f.id_magasins = m.id
             ORDER BY m.id
         """)
         enregistrements = cur.fetchall()
@@ -40,74 +40,74 @@ class MagasinsDAO(BaseDAO):
 
         return list(magasins_dict.values())
 
-def ajouter_magasin(self, magasin: Magasin) -> Magasin:
-    conn = self.get_connexion()
-    cur = conn.cursor()
+    def ajouter_magasin(self, magasin: Magasin) -> Magasin:
+        conn = self.get_connexion()
+        cur = conn.cursor()
 
-    try:
+        try:
+            cur.execute("""
+                INSERT INTO magasins (id, nom, adresse, telephone, status)
+                VALUES (?, ?, ?, ?, ?)
+            """, (magasin.id, magasin.nom, magasin.adresse, magasin.telephone, magasin.status))
+            
+            conn.commit()
+            return magasin
+
+        except mariadb.IntegrityError:
+            raise ValueError("doublon")
+        finally:
+            cur.close()
+            conn.close()
+
+    def obtenir_par_id(self, magasin_id: int) -> Magasin:
+        conn = self.get_connexion()
+        cur = conn.cursor(dictionary=True)
+
         cur.execute("""
-            INSERT INTO magasin (id, nom, adresse, telephone, status)
-            VALUES (?, ?, ?, ?, ?)
-        """, (magasin.id, magasin.nom, magasin.adresse, magasin.telephone, magasin.status))
-        
+            SELECT id, nom, adresse, telephone, status
+            FROM magasins
+            WHERE id = ?
+        """, (magasin_id,))
+
+        row = cur.fetchone()
+        cur.close()
+        conn.close()
+
+        if not row:
+            raise ValueError("magasin inexistant")
+
+        return Magasin(**row)
+
+    def supprimer(self, magasin_id: int):
+        conn = self.get_connexion()
+        cur = conn.cursor()
+
+        cur.execute("DELETE FROM magasins WHERE id = ?", (magasin_id,))
         conn.commit()
-        return magasin
 
-    except mariadb.IntegrityError:
-        raise ValueError("doublon")
-    finally:
         cur.close()
         conn.close()
 
-def obtenir_par_id(self, magasin_id: int) -> Magasin:
-    conn = self.get_connexion()
-    cur = conn.cursor(dictionary=True)
+        if cur.rowcount == 0:
+            raise ValueError("magasin inexistant")
 
-    cur.execute("""
-        SELECT id, nom, adresse, telephone, status
-        FROM magasin
-        WHERE id = ?
-    """, (magasin_id,))
+    def remplacer(self, magasin_id: int, nouveau: Magasin) -> Magasin:
+        conn = self.get_connexion()
+        cur = conn.cursor()
 
-    row = cur.fetchone()
-    cur.close()
-    conn.close()
+        cur.execute("""
+            UPDATE magasins
+            SET nom = ?, adresse = ?, telephone = ?, status = ?
+            WHERE id = ?
+        """, (nouveau.nom, nouveau.adresse, nouveau.telephone, nouveau.status, magasin_id))
 
-    if not row:
-        raise ValueError("magasin inexistant")
+        conn.commit()
 
-    return Magasin(**row)
+        if cur.rowcount == 0:
+            cur.close()
+            conn.close()
+            raise ValueError("magasin inexistant")
 
-def supprimer(self, magasin_id: int):
-    conn = self.get_connexion()
-    cur = conn.cursor()
-
-    cur.execute("DELETE FROM magasin WHERE id = ?", (magasin_id,))
-    conn.commit()
-
-    cur.close()
-    conn.close()
-
-    if cur.rowcount == 0:
-        raise ValueError("magasin inexistant")
-
-def remplacer(self, magasin_id: int, nouveau: Magasin) -> Magasin:
-    conn = self.get_connexion()
-    cur = conn.cursor()
-
-    cur.execute("""
-        UPDATE magasin
-        SET nom = ?, adresse = ?, telephone = ?, status = ?
-        WHERE id = ?
-    """, (nouveau.nom, nouveau.adresse, nouveau.telephone, nouveau.status, magasin_id))
-
-    conn.commit()
-
-    if cur.rowcount == 0:
         cur.close()
         conn.close()
-        raise ValueError("magasin inexistant")
-
-    cur.close()
-    conn.close()
-    return nouveau
+        return nouveau
