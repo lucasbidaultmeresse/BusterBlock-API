@@ -13,7 +13,7 @@ def définir_données(magasin_dao):
 
     for magasin in magasins_test:
         cur.execute("""
-            INSERT INTO station (id, nom, adresse, telephone, status)
+            INSERT INTO magasins (id, nom, adresse, telephone, status)
             VALUES (%s, %s, %s, %s, %s)
         """, (magasin.id, magasin.nom, magasin.adresse, magasin.telephone, magasin.status))
         
@@ -30,7 +30,7 @@ def définir_données(magasin_dao):
 
 @given("un jeu de données vide de magasins")
 def définir_données_vide(magasin_dao):
-    magasin_dao.vider_tables(["magasin", "film"])
+    magasin_dao.vider_tables(["magasins", "films"])
     return []
 
 @when("je récupère tous les magasins", target_fixture="reçues")

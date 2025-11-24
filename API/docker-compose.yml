@@ -3,7 +3,7 @@
 services:
   api:
     build: .
-    container_name: busterblock_api
+    container_name: busterblock_api_container
     restart: unless-stopped
     ports:
       - "8080:8080"
@@ -17,7 +17,7 @@ services:
 
   db:
     image: mariadb:10.6
-    container_name: busterblock_db
+    container_name: busterblock_db_container
     restart: unless-stopped
     env_file:
       - .env
@@ -25,12 +25,11 @@ services:
       - "3306:3306"
     volumes:
       - db-data:/var/lib/mysql
-      #- ./docker/bd/busterblock.ldd:/docker-entrypoint-initdb.d/busterblock.ldd:ro
-      #- ./docker/bd/busterblock.lmd:/docker-entrypoint-initdb.d/busterblock.lmd:ro
-      #- ./docker/bd/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
-      #- ./docker/bd/init_test.sql:/docker-entrypoint-initdb.d/init_test.sql:ro
-      - ./docker/bd/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
-
+      - ./docker/bd/busterblock.ldd:/docker-entrypoint-initdb.d/busterblock.ldd:ro
+      - ./docker/bd/busterblock.lmd:/docker-entrypoint-initdb.d/busterblock.lmd:ro
+      - ./docker/bd/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./docker/bd/init_test.sql:/docker-entrypoint-initdb.d/init_test.sql:ro
+      
 
 volumes:
   db-data:

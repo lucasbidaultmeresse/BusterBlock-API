@@ -15,7 +15,8 @@ class MagasinsService:
             adresse=magasin.adresse,
             telephone=magasin.telephone,
             status=magasin.status,
-            total_inventaire=len(magasin.films)
+            #total_inventaire=len(magasin.films)
+            nb_films_disponibles=len(magasin.films)
         )
 
     def lister_magasins(self) -> List[MagasinReponse]:

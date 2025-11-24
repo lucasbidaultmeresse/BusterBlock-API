@@ -16,7 +16,7 @@ class MagasinsDAO(BaseDAO):
         cur.execute("""
             SELECT m.id, m.nom, m.adresse, m.telephone, m.status
             FROM magasins m
-            LEFT JOIN films f ON f.id_magasins = m.id
+            LEFT JOIN films f ON f.id_magasin = m.id
             ORDER BY m.id
         """)
         enregistrements = cur.fetchall()
