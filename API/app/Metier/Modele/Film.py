@@ -11,4 +11,4 @@ class Film(BaseModel):
     def __eq__(self, other):
         if not isinstance(other, Film):
             return NotImplemented
-        return self.code == other.code
+        return self.id == other.id

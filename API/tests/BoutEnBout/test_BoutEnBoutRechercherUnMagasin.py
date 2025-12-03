@@ -6,19 +6,45 @@ from tests.DonneesTest.donneesMagasins import magasins
 from tests.BoutEnBout.Etapes.EtapesCommunesMagasins import validerInformationsMagasin
 import pytest
 from app.Metier.Services.MagasinsService import MagasinsService
+from app.main import create_app
+from app.AccesAuxDonnees.DAO.MagasinsDAO import MagasinsDAO
 
+# -----------------------------
+# Configuration DB de test
+# -----------------------------
+config_test = {
+    "host": "db",
+    "user": "api",
+    "password": "root",
+    "database": "busterblock_test",
+    "port": 3306
+}
+
+# Création de l'app FastAPI avec config test
+app = create_app(test_config=config_test)
 client = TestClient(app)
 
 cheminScenarios = Path(__file__).parent / ".." / "Fonctionnalites" / "RechercherUnMagasin.feature"
 scenarios(str(cheminScenarios))
 
+@pytest.fixture
+def magasin_dao():
+    dao = MagasinsDAO(config_test)
+    dao.vider_tables(["magasins"])
+    yield dao
+    dao.vider_tables(["magasins"])
+
+
 # Scénario 1 : Recherche par identifiant
 @given(parsers.parse('un magasin existant avec l\'identifiant {id_magasin:d}'), target_fixture="magasin")
-def trouverMagasinParId(id_magasin):
-    for magasin in magasins:
-        if magasin.id == id_magasin:
-            return magasin
-    return None
+def trouverMagasinParId(id_magasin,magasin_dao):
+    # for magasin in magasins:
+    #     if magasin.id == id_magasin:
+    #         return magasin
+    # return None
+    magasin = next(m for m in magasins if m.id == id_magasin)
+    magasin_dao.ajouter_magasin(magasin)
+    return magasin
 
 @when(parsers.parse('je recherche le magasin avec l\'identifiant {id_magasin:d}'), target_fixture="reponse")
 def rechercherMagasinParId(id_magasin):
@@ -31,9 +57,9 @@ def verifierCode200(reponse):
 @then("la réponse contient les informations du magasin (id, nom, adresse, téléphone, statut)")
 def verifierInformationsMagasin(reponse, magasin):
     data = reponse.json()
-    resultats = data.get("resultat", [])
-    assert len(resultats) == 1, "Un seul magasin doit être retourné"
-    validerInformationsMagasin(magasin, resultats[0])
+    # resultats = data.get("resultat", [])
+    # assert len(resultats) == 1
+    validerInformationsMagasin(magasin, data)
 
 
 # Scénario 2 : Recherche par nom
@@ -51,9 +77,12 @@ def rechercherMagasinParNom(nom):
 @then("la réponse contient les informations du magasin (id, nom, adresse, téléphone, statut)")
 def verifierMagasinParNom(reponse, magasin):
     data = reponse.json()
-    resultats = data.get("resultat", [])
-    assert len(resultats) == 1, "Un seul magasin doit être retourné"
-    validerInformationsMagasin(magasin, resultats[0])
+    # resultats = data.get("resultat", [])
+    # assert len(resultats) == 1, "Un seul magasin doit être retourné"
+    # validerInformationsMagasin(magasin, resultats[0])
+    # data est directement un objet magasin ou None
+    assert data is not None, "Le magasin doit exister"
+    validerInformationsMagasin(magasin, data)
 
 
 # Scénario 3 : Recherche par texte d’adresse

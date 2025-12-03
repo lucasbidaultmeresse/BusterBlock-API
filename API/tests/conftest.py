@@ -18,7 +18,7 @@ def configurer_bd_test():
 
 @pytest.fixture(scope="session")
 def magasin_dao(configurer_bd_test):
-    magasin_dao = MagasinsDAO(configurer_bd_test)
+    magasin_dao = MagasinsDAO(configurer_bd_test())
     magasin_dao.vider_tables(["magasins", "films"])
     yield magasin_dao
     magasin_dao.vider_tables(["magasins", "films"])
