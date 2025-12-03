@@ -10,7 +10,7 @@ services:
     depends_on:
       - db
     volumes:
-      - ./app:/app
+      - .:/app
     environment:
 
       DB_HOST: db
