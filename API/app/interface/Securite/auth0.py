@@ -5,9 +5,11 @@ import requests
 import os
 
 # --- Variables d'environnement ---
-AUTH0_DOMAIN = os.getenv("AUTH0_DOMAIN")
-AUTH0_AUDIENCE = os.getenv("AUTH0_AUDIENCE")
+CLE_PUBLIQUE = os.getenv("CLE_PUBLIQUE")
+DOMAINE = os.getenv("DOMAINE")
+AUDIENCE = os.getenv("AUDIENCE")
 ALGORITHMS = ["RS256"]
+ISSUER = f"https://{DOMAINE}"
 
 bearer_scheme = HTTPBearer()
 
@@ -18,11 +20,10 @@ JWKS_CACHE = None
 # ---------------------------------------------------------------------------
 # Récupération et mise en cache des clés JWKS
 # ---------------------------------------------------------------------------
-def obtenir_cle_jwks():
+def obtenir_clé_jwks():
     global JWKS_CACHE
     if JWKS_CACHE is None:
-        url = f"https://{AUTH0_DOMAIN}/.well-known/jwks.json"
-        réponse = requests.get(url)
+        réponse = requests.get(CLE_PUBLIQUE)
         if réponse.status_code != 200:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -35,8 +36,8 @@ def obtenir_cle_jwks():
 # ---------------------------------------------------------------------------
 # Décodage du jeton JWT + extraction des rôles
 # ---------------------------------------------------------------------------
-def decoder_jeton(jeton: str):
-    jwks = obtenir_cle_jwks()
+def décoder_jeton(jeton: str):
+    jwks = obtenir_clé_jwks()
     en_tete = jwt.get_unverified_header(jeton)
 
     rsa_key = {}
@@ -62,8 +63,8 @@ def decoder_jeton(jeton: str):
             jeton,
             rsa_key,
             algorithms=ALGORITHMS,
-            audience=AUTH0_AUDIENCE,
-            issuer=f"https://{AUTH0_DOMAIN}/"
+            audience=AUDIENCE,
+            issuer=ISSUER
         )
 
         # -------------------------------------------------------------------
@@ -73,7 +74,7 @@ def decoder_jeton(jeton: str):
         # -------------------------------------------------------------------
 
         # Claim dynamique basé sur l'audience
-        namespace_roles = f"{AUTH0_AUDIENCE}/roles"
+        namespace_roles = f"{AUDIENCE}/roles"
 
         roles = (
             payload.get(namespace_roles) or
@@ -113,23 +114,4 @@ def decoder_jeton(jeton: str):
 # ---------------------------------------------------------------------------
 def exiger_jeton(credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme)):
     jeton = credentials.credentials
-    return decoder_jeton(jeton)
-
-
-# ---------------------------------------------------------------------------
-# Exiger un rôle particulier (ex: admin)
-# ---------------------------------------------------------------------------
-def exiger_role(role: str):
-
-    def decorateur(utilisateur = Depends(exiger_jeton)):
-        roles = utilisateur.get("roles", [])
-
-        if role not in roles:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail=f"Accès interdit - Rôle '{role}' requis"
-            )
-
-        return utilisateur  # Permet d'afficher le rôle et le nom dans la route
-
-    return decorateur
+    return décoder_jeton(jeton)

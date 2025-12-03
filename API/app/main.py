@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Depends
-from app.Interface.Routeurs import MagasinsRouteur, FilmsRouteur
+from app.Interface.Routeurs import MagasinsRouteur #, FilmsRouteur
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -7,6 +7,7 @@ from app.Interface.Routeurs.MagasinsRouteur import MagasinsRouteur
 from app.AccesAuxDonnees.DAO.MagasinsDAO import MagasinsDAO
 from app.Metier.Services.MagasinsService import MagasinsService
 from fastapi.middleware.cors import CORSMiddleware
+from app.Interface.Securite.auth0 import exiger_jeton #, exiger_role
 # from app.Interface.Securite.auth0 import exiger_jeton, exiger_role
 
 
@@ -108,10 +109,11 @@ def créer_app(chemin_config: Path = None):
         return {"message": "Bonjour, API publique!"}
 
     @app.get("/role-test")
-    def envoyer_saluations_authentifiée(utilisateur = Depends(exiger_role("technicien magasin"))):
+    def envoyer_saluations_authentifiée(utilisateur: dict = Depends(exiger_jeton)):
         nom = utilisateur.get("nom")
         roles = utilisateur.get("roles")
         return {"message": f"Bonjour {nom}", "roles": roles}
+
 
     @app.get("/authentification-test")
     def envoyer_saluations_role(token: dict = Depends(exiger_jeton)):
