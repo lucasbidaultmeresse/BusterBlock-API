@@ -6,7 +6,7 @@ from pathlib import Path
 
 client = TestClient(app)
 
-feature_path = Path(__file__).parent / ".." / "Fonctionnalites" / "ModifierMagasin.feature"
+feature_path = Path(__file__).parent / "Fonctionnalites" / "ModifierMagasin.feature"
 scenarios(str(feature_path))
 
 # ---------- GIVEN ----------
