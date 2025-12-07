@@ -193,3 +193,90 @@ class MagasinsDAO(BaseDAO):
         finally:
             cur.close()
             conn.close()
+
+
+
+    def ajouter_film_au_magasin(self, magasin_id: int, film_id: int, quantite: int, disponible: bool):
+        if quantite < 0:
+            raise ValueError("Quantité invalide")
+        conn = self.get_connexion()
+        cur = conn.cursor()
+        try:
+            cur.execute("""
+                INSERT INTO inventaire (id_magasin, id_film, quantite, disponible)
+                VALUES (%s, %s, %s, %s)
+            """, (magasin_id, film_id, quantite, disponible))
+            conn.commit()
+        finally:
+            cur.close()
+            conn.close()
+
+    def modifier_film_du_magasin(self, magasin_id: int, film_id: int, quantite=None, disponible=None):
+        conn = self.get_connexion()
+        cur = conn.cursor()
+        try:
+            champs = []
+            valeurs = []
+            if quantite is not None:
+                champs.append("quantite=%s")
+                valeurs.append(quantite)
+            if disponible is not None:
+                champs.append("disponible=%s")
+                valeurs.append(disponible)
+            valeurs += [magasin_id, film_id]
+            cur.execute(f"""
+                UPDATE inventaire
+                SET {', '.join(champs)}
+                WHERE id_magasin=%s AND id_film=%s
+            """, valeurs)
+            conn.commit()
+        finally:
+            cur.close()
+            conn.close()
+
+    def lister_inventaire(self, magasin_id=None):
+        conn = self.get_connexion()
+        cur = conn.cursor(dictionary=True)
+        try:
+            sql = "SELECT * FROM inventaire"
+            if magasin_id:
+                sql += " WHERE id_magasin=%s"
+                cur.execute(sql, (magasin_id,))
+            else:
+                cur.execute(sql)
+            return cur.fetchall()
+        finally:
+            cur.close()
+            conn.close()
+            
+    def magasins_avec_film_disponible(self, film_id: int) -> list[dict]:
+        """
+        Retourne les magasins où le film est disponible.
+        Chaque élément contient : magasin_id, nom, adresse, quantite_disponible
+        """
+        conn = self.get_connexion()
+        cur = conn.cursor(dictionary=True)
+        try:
+            cur.execute("""
+                SELECT m.id AS magasin_id, m.nom, m.adresse, i.quantite AS quantite_disponible
+                FROM magasins m
+                JOIN inventaire i ON i.id_magasin = m.id
+                WHERE i.id_film = %s AND i.disponible = TRUE AND i.quantite > 0
+            """, (film_id,))
+            return cur.fetchall()
+        except Exception as e:
+            print(f"Erreur lors de l'obtention des magasins pour le film {film_id}: {e}")
+            return []
+        finally:
+            cur.close()
+            conn.close()
+
+    def film_existe(self, film_id: int) -> bool:
+        conn = self.get_connexion()
+        cur = conn.cursor()
+        try:
+            cur.execute("SELECT 1 FROM films WHERE id = %s", (film_id,))
+            return cur.fetchone() is not None
+        finally:
+            cur.close()
+            conn.close()

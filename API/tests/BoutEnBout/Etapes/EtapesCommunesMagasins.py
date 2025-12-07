@@ -1,8 +1,12 @@
 import pytest
 from pytest_bdd import given, when, then, parsers
-from tests.DonneesTest.donneesMagasins import magasins
 from app.main import app
 from fastapi.testclient import TestClient
+from app.Interface.DTO.MagasinsReponse import MagasinReponse
+import pytest
+from pytest_bdd import given, then, parsers
+from tests.BoutEnBout.DonneesTest.donneesMagasins import magasins
+
 
 client = TestClient(app)
 
