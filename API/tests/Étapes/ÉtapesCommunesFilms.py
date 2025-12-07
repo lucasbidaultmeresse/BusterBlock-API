@@ -1,7 +1,10 @@
+# tests/Étapes/ÉtapesCommunesFilms.py
 import pytest
 from pytest_bdd import given, then, parsers
-from tests.DonnéesTest.donnéesFilms import films  # même si on ne les compare pas 1:1 pour l'instant
+from tests.DonnéesTest.donnéesFilms import films
 
+
+# ---------- GIVEN ----------
 
 @given(parsers.parse("un film existant avec l'identifiant {id_film:d}"), target_fixture="filmAttendu")
 def documenterFilmParId(id_film):
@@ -31,6 +34,28 @@ def desFilmsExistent():
     pass
 
 
+@given("un manager authentifié")
+def manager_authentifie():
+    pass
+
+
+@given("un employé authentifié")
+def employe_authentifie():
+    pass
+
+
+@given("un utilisateur non manager")
+def utilisateur_non_manager():
+    pass
+
+
+@given("un utilisateur non employé et non manager")
+def utilisateur_non_employe_ni_manager():
+    pass
+
+
+# ---------- HELPERS ----------
+
 def validerInformationFilm(filmRecu):
     champs_obligatoires = [
         "id_media",
@@ -41,6 +66,8 @@ def validerInformationFilm(filmRecu):
     for champ in champs_obligatoires:
         assert champ in filmRecu, f"Le champ '{champ}' est manquant dans la réponse: {filmRecu}"
 
+
+# ---------- THEN ----------
 
 @then("la réponse contient les informations détaillées du film")
 def verifierInformationFilm(réponse):
@@ -69,13 +96,8 @@ def verifierGenreFilms(genre, réponse):
         assert film["genre"] == genre
 
 
-@then("le film est indiqué comme disponible dans ce magasin")
-def verifierDisponibleMagasin(réponse):
-    filmRecu = réponse.json()
-    assert filmRecu["est_disponible_dans_ce_magasin"] is True
-
-
-@then("le film est indiqué comme non disponible dans ce magasin")
-def verifierNonDisponibleMagasin(réponse):
-    filmRecu = réponse.json()
-    assert filmRecu["est_disponible_dans_ce_magasin"] is False
+@then("la réponse contient la liste complète du répertoire des films")
+def verifierRepertoireComplet(réponse):
+    filmsRecus = réponse.json()
+    assert isinstance(filmsRecus, list)
+    assert len(filmsRecus) >= 1

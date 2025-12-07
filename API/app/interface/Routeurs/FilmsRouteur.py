@@ -1,15 +1,39 @@
 from fastapi import APIRouter, Query, HTTPException, status, Path
 from typing import List, Optional
-
 from app.film import Film
 from app.dao.FilmsDao import FilmDAO
 from app.services.FilmsService import FilmService
+from pydantic import BaseModel, Field
 
 router = APIRouter()
 
 film_dao = FilmDAO()
 film_service = FilmService(dao=film_dao)
 
+class FilmCreation(BaseModel):
+    titre: str = Field(..., description="Titre du film")
+    genre: str = Field(..., description="Genre du film")
+    resume: Optional[str] = Field(None, description="Résumé du film")
+    nbr_exemplaire_disponible: int = Field(
+        ..., description="Nombre d'exemplaires disponibles"
+    )
+
+
+class FilmModification(BaseModel):
+    titre: Optional[str] = Field(None, description="Nouveau titre")
+    genre: Optional[str] = Field(None, description="Nouveau genre")
+    resume: Optional[str] = Field(None, description="Nouveau résumé")
+    nbr_exemplaire_disponible: Optional[int] = Field(
+        None,
+        description="Nouveau nombre d'exemplaires disponibles",
+    )
+
+
+class DisponibiliteModification(BaseModel):
+    nbr_exemplaire_disponible: int = Field(
+        ...,
+        description="Nombre d'exemplaires disponibles",
+    )
 
 @router.get(
     "/",
@@ -51,7 +75,6 @@ async def consulter_details_film(
         None, description="ID du magasin pour vérifier la disponibilité."
     ),
 ) -> Film:
-
     film_response = film_service.obtenir_details_film(
         id_film=id_film,
         id_magasin=id_magasin,
@@ -64,3 +87,102 @@ async def consulter_details_film(
         )
 
     return film_response
+
+@router.post(
+    "/",
+    response_model=Film,
+    status_code=status.HTTP_201_CREATED,
+    summary="Ajouter un nouveau film au catalogue",
+)
+async def ajouter_film(payload: FilmCreation) -> Film:
+    try:
+        film = film_service.ajouter_film(
+            titre=payload.titre,
+            genre=payload.genre,
+            resume=payload.resume,
+            nbr_exemplaire_disponible=payload.nbr_exemplaire_disponible,
+        )
+        return film
+    except ValueError:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Données invalides",
+        )
+
+
+@router.put(
+    "/{id_film}",
+    response_model=Film,
+    summary="Modifier les informations d'un film existant",
+)
+async def modifier_film(
+    id_film: int = Path(..., description="ID du film à modifier."),
+    payload: FilmModification = ...,
+) -> Film:
+    try:
+        film = film_service.modifier_film(
+            id_film=id_film,
+            titre=payload.titre,
+            genre=payload.genre,
+            resume=payload.resume,
+            nbr_exemplaire_disponible=payload.nbr_exemplaire_disponible,
+        )
+    except ValueError:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Données invalides",
+        )
+
+    if film is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Film avec ID {id_film} non trouvé.",
+        )
+
+    return film
+
+
+@router.delete(
+    "/{id_film}",
+    status_code=status.HTTP_200_OK,
+    summary="Supprimer un film du catalogue",
+)
+async def supprimer_film(
+    id_film: int = Path(..., description="ID du film à supprimer."),
+):
+    supprime = film_service.supprimer_film(id_film)
+    if not supprime:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Film avec ID {id_film} non trouvé.",
+        )
+    return {"message": f"Film {id_film} supprimé (ou archivé) avec succès."}
+
+
+@router.patch(
+    "/{id_film}/disponibilite",
+    response_model=Film,
+    summary="Modifier uniquement la disponibilité d'un film",
+)
+async def modifier_disponibilite_film(
+    id_film: int = Path(..., description="ID du film à modifier."),
+    payload: DisponibiliteModification = ...,
+) -> Film:
+    try:
+        film = film_service.modifier_disponibilite(
+            id_film=id_film,
+            nbr_exemplaire_disponible=payload.nbr_exemplaire_disponible,
+        )
+    except ValueError:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Données invalides",
+        )
+
+    if film is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Film avec ID {id_film} non trouvé.",
+        )
+
+    return film

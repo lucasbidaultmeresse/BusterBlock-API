@@ -4,7 +4,7 @@ from pytest_bdd import then, parsers
 def verifierCodeRetour(réponse, code):
     assert réponse.status_code == code
 
-@then(parsers.parse("Le message d'erreur est \"{message}\""))
+@then(parsers.parse('Le message d\'erreur est "{message}"'))
 def verifierMessageErreur(réponse, message):
     données = réponse.json()
-    assert message in données.get("detail", "").lower()
+    assert message.lower() in données.get("detail", "").lower()
