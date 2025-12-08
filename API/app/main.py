@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Depends
-from app.Interface.Routeurs import MagasinsRouteur #, FilmsRouteur
+from app.Interface.Routeurs import MagasinsRouteur , FilmsRouteur
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -8,6 +8,14 @@ from app.AccesAuxDonnees.DAO.MagasinsDAO import MagasinsDAO
 from app.Metier.Services.MagasinsService import MagasinsService
 from fastapi.middleware.cors import CORSMiddleware
 from app.Interface.Securite.auth0 import exiger_jeton #, exiger_role
+
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
+from app.Interface.Routeurs import FilmsRouteur
+from app.AccesAuxDonnees.DAO.FilmsDAO import FilmsDAO
+from app.Metier.Services.FilmsService import FilmService
+
 
 def créer_app(chemin_config: Path = None):
     if chemin_config is not None:
@@ -43,6 +51,7 @@ def créer_app(chemin_config: Path = None):
     # Routes
     magasin_routeur = MagasinsRouteur(service)
     app.include_router(magasin_routeur.routeur)
+    app.include_router(FilmsRouteur.router)
 
     @app.get("/")
     def envoyer_saluations():
@@ -59,6 +68,14 @@ def créer_app(chemin_config: Path = None):
     def envoyer_saluations_role(token: dict = Depends(exiger_jeton)):
         return {"message": "Bonjour, API privée!"}
     return app
+
+    # @app.exception_handler(RequestValidationError)
+    # async def validation_exception_handler(request, exc):
+    #     return JSONResponse(
+    #         status_code=status.HTTP_400_BAD_REQUEST,
+    #         content={"detail": "Requête invalide. Veuillez vérifier les paramètres."},
+    #     )
+
 
 
 # Mode production : app exposée à uvicorn

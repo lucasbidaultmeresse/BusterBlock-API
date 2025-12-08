@@ -47,6 +47,5 @@ entity "**Membres**" as Mem {
 Fil |o.[#Black].o| Mag
  
 Loc }o.[#Black].|| Fil
-Loc }o.[#Black].|| Mag
 Loc }o.[#Black].|| Mem
 @enduml

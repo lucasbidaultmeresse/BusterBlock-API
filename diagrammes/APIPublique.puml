@@ -8,4 +8,7 @@ rectangle "API publique de BusterBlock" {
   nonMember --> (Rechercher un item par titre)
   nonMember --> (Consulter le détail d'un item)
   nonMember --> (Inscription au service)
+  nonMember  --> (Consulter un magasin)
+  nonMember  --> (Rechercher un magasin)
+  nonMember  --> (Filtrer la recherche d'un magasin)
 }

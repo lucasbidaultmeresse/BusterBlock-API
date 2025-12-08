@@ -1,7 +1,7 @@
 FROM python:3.13
 
 WORKDIR /app
-ENV PythonUnBuffered 1
+ENV PYTHONUNBUFFERED=1
 
 RUN apt-get update && apt-get install -y \
     gcc \

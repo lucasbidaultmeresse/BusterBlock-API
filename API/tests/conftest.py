@@ -3,6 +3,7 @@ import pytest
 from pathlib import Path
 from dotenv import load_dotenv
 from app.AccesAuxDonnees.DAO.MagasinsDAO import MagasinsDAO
+from app.AccesAuxDonnees.DAO.FilmsDAO import FilmsDAO
 
 @pytest.fixture(scope="session")
 def configurer_bd_test():
@@ -22,4 +23,11 @@ def magasin_dao(configurer_bd_test):
     magasin_dao.vider_tables(["magasins", "films"])
     yield magasin_dao
     magasin_dao.vider_tables(["magasins", "films"])
+    
+@pytest.fixture(scope="session")
+def films_dao(configurer_bd_test):
+    dao = FilmsDAO(configurer_bd_test())
+    dao.vider_tables(["films"])
+    yield dao
+    dao.vider_tables(["films"])
     
