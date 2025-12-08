@@ -121,46 +121,350 @@ Voici une simulation des requêtes HTTP pour chaque rôle, utilisant le domaine 
 
 ## Contributeurs
 
-
-### Modèle Relationnel (Tien)
-
+### Collection de Films (Matthew)
 
 ```plantuml
 @startuml
-hide methods
-skinparam classAttributeIconSize 0
+left to right direction
+ 
+' Liste des Acteurs
+rectangle "<img:https://cdn-icons-png.flaticon.com/512/3736/3736511.png{scale=0.25}>\nNon-Membre" as nm
+rectangle "<img:https://cdn-icons-png.flaticon.com/512/3736/3736531.png{scale=0.25}>\nMembre" as m
+rectangle "<img:https://cdn-icons-png.flaticon.com/128/3736/3736509.png{scale=1}>\nEmployé" as e 
+ 
+' Liste des Cas d'Usages et des Méthodes
+rectangle "Collections des Films" {
+usecase "Consulter le Répertoire de Films" as UC1
+note right of UC1 #PaleGreen : GET
+usecase "Chercher un Film" as UC2
+note right of UC2 #PaleGreen : GET paramétré
+usecase "Consulter les Détails d'un Film" as UC3
+note right of UC3 #PaleGreen : GET par ID 
+usecase "Louer un Film" as UC4
+note right of UC4 #LightSkyBlue : PATCH
+usecase "Retourner un Film" as UC5
+note right of UC5 #LightSkyBlue : PATCH
+usecase "Prolonger une Location d'un Film" as UC6
+note right of UC6 #LightSkyBlue : PATCH
+usecase "Ajouter un Film à l'Inventaire" as UC7
+note right of UC7 #LightSalmon : POST
+usecase "Modifier un Film" as UC8
+note right of UC8 #Plum : PUT
+usecase "Modifier la Disponibilité d'un Film" as UC9
+note right of UC9 #LightSkyBlue : PATCH
+usecase "Retirer un Film de l'Inventaire" as UC10
+note right of UC10 #IndianRed : DELETE
+} 
+ 
+' Flèches
+nm --> UC1
+nm --> UC2
+nm --> UC3 
+ 
+m --> UC4
+m --> UC5
+m --> UC6 
+ 
+e --> UC7
+e --> UC8
+e --> UC9
+e --> UC10 
+ 
+' Organisation des Cas
+UC1 -right- UC2 #transparent
+UC2 -right- UC3 #transparent
+UC8 -right- UC9 #transparent
+UC7 -right- UC10 #transparent
+ 
+' Héritage des Acteurs
+nm <|-- m
+m <|-- e
+@enduml
 
-entity Membres {
-  *id_membre: INT <<PK>>
-  --
-  nom: VARCHAR(50)
-  prenom: VARCHAR(50)
-  courriel: VARCHAR(80) <<Unique>>
-  mot_de_passe: VARCHAR(255)
-  abonnement_valide: BOOLEAN
+```
+
+### Collection de Magasins (Base: Matthew | Modification: Lucas)
+
+```plantuml
+@startuml
+left to right direction 
+
+' --- Acteurs ---
+rectangle "<img:https://cdn-icons-png.flaticon.com/512/3736/3736531.png{scale=0.25}>\nMembre" as m
+rectangle "<img:https://cdn-icons-png.flaticon.com/128/3736/3736509.png{scale=1}>\nEmployé" as e
+rectangle "<img:https://cdn-icons-png.flaticon.com/512/1995/1995574.png{scale=0.25}>\nManager" as g
+
+' --- Cas d'utilisation ---
+rectangle "Collections des Magasins" {
+  usecase "Chercher un Magasin" as UC1
+  note right of UC1 #PaleGreen : GET paramétré
+
+  usecase "Consulter les Détails d'un Magasin" as UC2
+  note right of UC2 #PaleGreen : GET par ID
+
+  usecase "Modifier les Détails d'un Magasin" as UC3
+  note right of UC3 #LightSkyBlue : PATCH
+
+  usecase "Ajouter un Magasin" as UC4
+  note right of UC4 #LightSalmon : POST
+
+  usecase "Retirer un Magasin" as UC5
+  note right of UC5 #IndianRed : DELETE
+
+  usecase "Filtrer les Magasins selon la Disponibilité d’un Film" as UC6
+  note right of UC6 #PaleGreen : GET filtré (par disponibilité)
+
+  usecase "Gérer l’Inventaire par Magasin" as UC7
+  note right of UC7 #LightSkyBlue : PATCH / POST / DELETE selon action
 }
 
-entity Medias {
-  *id_media: INT <<PK>>
-  --
-  titre: VARCHAR(100)
-  type_media: VARCHAR(50)
-  genre: VARCHAR(50)
-  resume: TEXT
-  disponible: BOOLEAN
+' --- Associations ---
+m --> UC1
+m --> UC2
+m --> UC6
+
+e --> UC1
+e --> UC2
+e --> UC6
+e --> UC7
+
+g --> UC1
+g --> UC2
+g --> UC3
+g --> UC4
+g --> UC5
+g --> UC6
+g --> UC7
+
+' --- Organisation visuelle ---
+UC1 -right- UC3 #transparent
+UC2 -right- UC3 #transparent
+UC5 -right- UC4 #transparent
+UC6 -down- UC2 #transparent
+UC7 -right- UC5 #transparent
+
+@enduml
+
+```
+
+### Diagramme de Classe (Matthew)
+
+```plantuml
+@startuml
+' Config
+hide circle
+skinparam linetype ortho
+!theme cerulean-outline
+
+' Classes
+class "**Magasins**" as Mag {
+    + id : int
+    --
+    nom : String
+    adresse : String
+    telephone : String
+    status : boolean
 }
 
-entity Locations {
-  *id_location: INT <<PK>>
-  --
-  id_membre: INT <<FK>>
-  id_media: INT <<FK>>
-  date_location: TIMESTAMP
-  date_retour: TIMESTAMP <<Nullable>>
+class "**Films**" as Fil {
+    + id : int
+    --
+    id_magasin : int
+    titre : String
+    genre : String
+    resume : String
+    nbr_exemplaire_disponible : int
 }
 
-Membres "1" -- "0..*" Locations : "loue"
-Medias "1" -- "0..*" Locations : "est loué"
+class "**Utilisateurs**" as Uti {
+    + id : String
+    --
+    nom : String
+    prenom : String
+    courriel : String
+    mot_de_passe : String
+    date_creation : Timestamp
+}
+
+class "**Roles**" as Rol {
+    + id : int
+    --
+    nom : String
+}
+
+class "**Utilisateurs_Roles**" as Uti_Rol {
+    + utilisateur_id : String
+    + role_id : int
+}
+
+class "**Locations**" as Loc {
+    + id : int
+    --
+    id_utilisateur : int
+    id_film : int
+    id_magasin : int
+    date_location : Timestamp
+    date_retour : Timestamp
+}
+
+' Liens
+Fil -[#Black]-> Mag
+
+Loc -[#Black]-> Fil
+Loc -[#Black]-> Mag
+Loc -[#Black]-> Uti
+
+Uti_Rol -[#Black]-> Uti
+Uti_Rol -[#Black]-> Rol
+@enduml
+
+```
+
+### Modèle Relationnel (Base: Tien | Modification: Matthew)
+
+```plantuml
+@startuml
+' Config
+hide circle
+skinparam linetype ortho
+!theme cerulean-outline
+ 
+' Entities
+entity "**Magasins**" as Mag {
+<img:https://emojis.wiki/emoji-pics/facebook/key-facebook.png{scale=0.075}> id: INT
+--
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> nom: VARCHAR(255)
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> adresse: VARCHAR(255)
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> telephone: VARCHAR(255)
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> status: BOOLEAN
+}
+
+entity "**Films**" as Fil {
+<img:https://emojis.wiki/emoji-pics/facebook/key-facebook.png{scale=0.075}> id: INT
+--
+<img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> id_magasin: INT
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> titre: VARCHAR(100)
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> genre: VARCHAR(50)
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> resume: TEXT
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> nbr_exemplaire_disponible: INT
+}
+
+entity "**Locations**" as Loc {
+<img:https://emojis.wiki/emoji-pics/facebook/key-facebook.png{scale=0.075}> id: INT
+--
+<img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> id_utilisateur: INT
+<img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> id_film: INT
+<img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> id_magasin: INT
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> date_location: TIMESTAMP
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> date_retour: TIMESTAMP
+}
+ 
+entity "**Utilisateurs**" as Uti {
+<img:https://emojis.wiki/emoji-pics/facebook/key-facebook.png{scale=0.075}> id: VARCHAR(255)
+--
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> nom: VARCHAR(255)
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> prenom: VARCHAR(255)
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> courriel: VARCHAR(255)
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> mot_de_passe: VARCHAR(255)
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> date_creation: TIMESTAMP
+}
+
+entity "**Roles**" as Rol {
+<img:https://emojis.wiki/emoji-pics/facebook/key-facebook.png{scale=0.075}> id: INT
+--
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> nom: VARCHAR(255)
+}
+
+entity "**Utilisateurs_Roles**" as Uti_Rol {
+<img:https://emojis.wiki/emoji-pics/facebook/key-facebook.png{scale=0.075}> <img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> utilisateur_id: VARCHAR(255)
+<img:https://emojis.wiki/emoji-pics/facebook/key-facebook.png{scale=0.075}> <img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> role_id: INT
+--
+}
+ 
+' Liens
+Fil |o.[#Black].o| Mag
+
+Uti_Rol }o.[#Black].|| Uti
+Uti_Rol }o.[#Black].|| Rol
+ 
+Loc }o.[#Black].|| Fil
+Loc }o.[#Black].|| Mag
+Loc }o.[#Black].|| Uti
+@enduml
+
+```
+
+### Diagramme de Composant d'Architecture (Matthew)
+
+```plantuml
+@startuml
+' Composants externes
+component "Application cliente" as Client
+database "Base de données" as BD
+
+' Main Package
+package "app" {
+
+    ' Couche Interface
+    package "Couche interface" {
+        component "DTO" as DTO {
+            [FilmBaseDTO]
+            [FilmCreation]
+            [FilmModification]
+            [FilmRemplacement]
+            [FilmReponse]
+
+            [MagasinBaseDTO]
+            [MagasinCreation]
+            [MagasinModification]
+            [MagasinRemplacement]
+            [MagasinReponse]
+        }
+        component "Routeurs" as Routeurs {
+            [FilmsRouteur]
+            [MagasinsRouteur]
+        }
+        component "Securite" as Securite {
+            [auth0]
+            [stationsRéponse]
+        }
+    }
+
+    ' Couche Métier
+    package "Couche métier" {
+        component "Services" as Services {
+            [MagasinsService]
+            [FilmsService]
+        }
+        component "Modele" as Modele{
+            [Film]
+            [Magasin]
+            [MagasinBase]
+        }
+    }
+
+    ' Couche d'Accès aux Données
+    package "Couche d'accès aux données" {
+        component "DAO" as DAO {
+            [BaseDAO]
+            [FilmsDAO]
+            [MagasinsDAO]
+        }
+        component "DonneesMemoire" as DonneesMemoire {
+            [donnees]
+        }
+    }
+}
+
+' Liens
+Client --> Routeurs
+Routeurs --> DTO
+Securite --> Routeurs
+Routeurs --> Services
+Services --> Modele
+Services --> DAO
+DAO --> BD
+
 @enduml
 
 ```
@@ -247,6 +551,7 @@ bd -> api : Aucun item trouvé
 api -> client : 200 OK []
 client -> user : Afficher "Aucun résultat"
 @enduml
+
 ```
 
 ### Description d'un item (Eloge)
