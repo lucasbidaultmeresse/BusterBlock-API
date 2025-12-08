@@ -1,4 +1,3 @@
-# tests/Étapes/ÉtapesCommunesFilms.py
 import pytest
 from pytest_bdd import given, then, parsers
 from tests.DonnéesTest.donnéesFilms import films
@@ -92,12 +91,18 @@ def verifierListeVide(réponse):
 @then(parsers.parse('tous les films retournés ont le genre "{genre}"'))
 def verifierGenreFilms(genre, réponse):
     filmsRecus = réponse.json()
+    assert isinstance(filmsRecus, list), "La réponse doit être une liste."
+    assert len(filmsRecus) > 0, "Aucun film retourné alors qu'on en attendait au moins un."
+
     for film in filmsRecus:
-        assert film["genre"] == genre
+        assert film["genre"].lower() == genre.lower(), (
+            f"Genre inattendu pour le film '{film['titre']}': "
+            f"'{film['genre']}' ≠ '{genre}'"
+        )
 
 
 @then("la réponse contient la liste complète du répertoire des films")
 def verifierRepertoireComplet(réponse):
     filmsRecus = réponse.json()
     assert isinstance(filmsRecus, list)
-    assert len(filmsRecus) >= 1
+    assert len(filmsRecus) >= 10

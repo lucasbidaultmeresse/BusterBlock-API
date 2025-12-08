@@ -1,16 +1,32 @@
-from fastapi import APIRouter, Query, HTTPException, status, Path
+from fastapi import (
+    APIRouter,
+    Query,
+    HTTPException,
+    status,
+    Path,
+    Depends,
+)
 from typing import List, Optional
+from pydantic import BaseModel, Field
+
 from app.film import Film
 from app.dao.FilmsDao import FilmDAO
 from app.services.FilmsService import FilmService
-from pydantic import BaseModel, Field
+
+from app.interface.securite.roles_films import (
+    manager_requis,
+    employe_ou_manager_requis,
+)
 
 router = APIRouter()
 
 film_dao = FilmDAO()
 film_service = FilmService(dao=film_dao)
 
+
+
 class FilmCreation(BaseModel):
+    id_magasin: int = Field(..., description="ID du magasin propriétaire du film")
     titre: str = Field(..., description="Titre du film")
     genre: str = Field(..., description="Genre du film")
     resume: Optional[str] = Field(None, description="Résumé du film")
@@ -94,9 +110,13 @@ async def consulter_details_film(
     status_code=status.HTTP_201_CREATED,
     summary="Ajouter un nouveau film au catalogue",
 )
-async def ajouter_film(payload: FilmCreation) -> Film:
+async def ajouter_film(
+    payload: FilmCreation,
+    current_user: dict = Depends(manager_requis),
+) -> Film:
     try:
         film = film_service.ajouter_film(
+            id_magasin=payload.id_magasin,
             titre=payload.titre,
             genre=payload.genre,
             resume=payload.resume,
@@ -106,7 +126,7 @@ async def ajouter_film(payload: FilmCreation) -> Film:
     except ValueError:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Données invalides",
+            detail="données invalides",
         )
 
 
@@ -118,6 +138,7 @@ async def ajouter_film(payload: FilmCreation) -> Film:
 async def modifier_film(
     id_film: int = Path(..., description="ID du film à modifier."),
     payload: FilmModification = ...,
+    current_user: dict = Depends(manager_requis),
 ) -> Film:
     try:
         film = film_service.modifier_film(
@@ -130,7 +151,7 @@ async def modifier_film(
     except ValueError:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Données invalides",
+            detail="données invalides",
         )
 
     if film is None:
@@ -149,6 +170,7 @@ async def modifier_film(
 )
 async def supprimer_film(
     id_film: int = Path(..., description="ID du film à supprimer."),
+    current_user: dict = Depends(manager_requis),
 ):
     supprime = film_service.supprimer_film(id_film)
     if not supprime:
@@ -167,6 +189,9 @@ async def supprimer_film(
 async def modifier_disponibilite_film(
     id_film: int = Path(..., description="ID du film à modifier."),
     payload: DisponibiliteModification = ...,
+    current_user: dict = Depends(
+        employe_ou_manager_requis
+    ), 
 ) -> Film:
     try:
         film = film_service.modifier_disponibilite(
@@ -176,7 +201,7 @@ async def modifier_disponibilite_film(
     except ValueError:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Données invalides",
+            detail="données invalides",
         )
 
     if film is None:

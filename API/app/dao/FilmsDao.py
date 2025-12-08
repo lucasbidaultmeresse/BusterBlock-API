@@ -1,48 +1,27 @@
 from typing import List, Optional
+import os
+
 from app.film import Film
+from app.AccesAuxDonnees.DAO.BaseDAO import BaseDAO
+from app.AccesAuxDonnees.DAO.FilmsDAO import FilmsDAO
 
 
 class FilmDAO:
 
-    def __init__(self) -> None:
-        self._films: List[Film] = [
-            Film(
-                id_media=1,
-                titre="La guerre des étoiles",
-                genre="Science-Fiction",
-                nbr_exemplaire_disponible=5,
-                resume="La bible mais dans l'espace",
-            ),
-            Film(
-                id_media=2,
-                titre="Indiana Jones et la Dernière Croisade",
-                genre="Aventure",
-                nbr_exemplaire_disponible=0,
-                resume="Chasse au trésor",
-            ),
-            Film(
-                id_media=3,
-                titre="Blade Runner",
-                genre="Science-Fiction",
-                nbr_exemplaire_disponible=1,
-                resume="Un détective recherche des réplicants",
-            ),
-            Film(
-                id_media=4,
-                titre="Taxi Driver",
-                genre="Drame",
-                nbr_exemplaire_disponible=3,
-                resume="Un vétéran dérangé",
-            ),
-        ]
-        self._inventaire_magasin = [
-            (1, 101, 3),
-            (1, 102, 2),
-            (3, 101, 1),
-            (4, 102, 3),
-            (2, 101, 0),
-        ]
+    def __init__(self, config: Optional[dict] = None) -> None:
+        self._dao = FilmsDAO(config)
 
+    def _vers_pydantic(self, film_domaine) -> Film:
+        return Film(
+            id_media=film_domaine.id,
+            titre=film_domaine.titre,
+            genre=film_domaine.genre,
+            resume=film_domaine.resume,
+            nbr_exemplaire_disponible=film_domaine.nbr_exemplaires_disponible,
+        )
+
+    def _liste_vers_pydantic(self, films_domaine) -> List[Film]:
+        return [self._vers_pydantic(f) for f in films_domaine]
 
     def lister_films(
         self,
@@ -50,74 +29,49 @@ class FilmDAO:
         genre: Optional[str] = None,
         disponible: Optional[bool] = None,
     ) -> List[Film]:
-        resultats = self._films
-
-        if titre:
-            titre_lower = titre.lower()
-            resultats = [
-                film for film in resultats if titre_lower in film.titre.lower()
-            ]
-
-        if genre:
-            genre_lower = genre.lower()
-            resultats = [
-                film for film in resultats if genre_lower == film.genre.lower()
-            ]
-
-        if disponible is True:
-            resultats = [
-                film for film in resultats if film.nbr_exemplaire_disponible > 0
-            ]
-        elif disponible is False:
-            resultats = [
-                film for film in resultats if film.nbr_exemplaire_disponible == 0
-            ]
-
-        return resultats
+        films_dom = self._dao.lister_films(
+            titre=titre, genre=genre, disponible=disponible
+        )
+        return self._liste_vers_pydantic(films_dom)
 
     def obtenir_film_par_id(self, id_film: int) -> Optional[Film]:
-        return next(
-            (film for film in self._films if film.id_media == id_film),
-            None,
-        )
+        film_dom = self._dao.obtenir_film_par_id(id_film)
+        if not film_dom:
+            return None
+        return self._vers_pydantic(film_dom)
 
     def verifier_disponibilite(self, id_film: int, id_magasin: int) -> bool:
-        inventaire = next(
-            (
-                item
-                for item in self._inventaire_magasin
-                if item[0] == id_film and item[1] == id_magasin
-            ),
-            None,
-        )
-
-        if inventaire is None:
-            return False
-
-        _, _, nb_exemplaires = inventaire
-        return nb_exemplaires > 0
+        return self._dao.verifier_disponibilite(id_film=id_film, id_magasin=id_magasin)
 
     def ajouter_film(
         self,
+        id_magasin: int,
         titre: str,
         genre: str,
         resume: Optional[str],
         nbr_exemplaire_disponible: int,
     ) -> Film:
-        if self._films:
-            nouveau_id = max(f.id_media for f in self._films) + 1
-        else:
-            nouveau_id = 1
-
-        film = Film(
-            id_media=nouveau_id,
+        film_dom = self._dao.ajouter_film(
+            id_magasin=id_magasin,
             titre=titre,
             genre=genre,
             resume=resume,
-            nbr_exemplaire_disponible=nbr_exemplaire_disponible,
+            nbr_exemplaires_disponible=nbr_exemplaire_disponible,
         )
-        self._films.append(film)
-        return film
+        return self._vers_pydantic(film_dom)
+
+    def modifier_disponibilite(
+        self,
+        id_film: int,
+        nbr_exemplaire_disponible: int,
+    ) -> Optional[Film]:
+        film_dom = self._dao.modifier_disponibilite(
+            id_film=id_film,
+            nbr_exemplaires_disponible=nbr_exemplaire_disponible,
+        )
+        if not film_dom:
+            return None
+        return self._vers_pydantic(film_dom)
 
     def modifier_film(
         self,
@@ -127,41 +81,16 @@ class FilmDAO:
         resume: Optional[str] = None,
         nbr_exemplaire_disponible: Optional[int] = None,
     ) -> Optional[Film]:
-        film = self.obtener_film_par_id(id_film=id_film) if hasattr(self, "obtener_film_par_id") else self.obtenir_film_par_id(id_film)
-
-        if film is None:
+        film_dom = self._dao.modifier_film(
+            id_film=id_film,
+            titre=titre,
+            genre=genre,
+            resume=resume,
+            nbr_exemplaires_disponible=nbr_exemplaire_disponible,
+        )
+        if not film_dom:
             return None
-
-        if titre is not None:
-            film.titre = titre
-        if genre is not None:
-            film.genre = genre
-        if resume is not None:
-            film.resume = resume
-        if nbr_exemplaire_disponible is not None:
-            film.nbr_exemplaire_disponible = nbr_exemplaire_disponible
-
-        return film
+        return self._vers_pydantic(film_dom)
 
     def supprimer_film(self, id_film: int) -> bool:
-        film = self.obtenir_film_par_id(id_film)
-        if film is None:
-            return False
-
-        self._films = [f for f in self._films if f.id_media != id_film]
-        self._inventaire_magasin = [
-            item for item in self._inventaire_magasin if item[0] != id_film
-        ]
-        return True
-
-    def modifier_disponibilite(
-        self,
-        id_film: int,
-        nbr_exemplaire_disponible: int,
-    ) -> Optional[Film]:
-        film = self.obtenir_film_par_id(id_film)
-        if film is None:
-            return None
-
-        film.nbr_exemplaire_disponible = nbr_exemplaire_disponible
-        return film
+        return self._dao.supprimer_film(id_film)
