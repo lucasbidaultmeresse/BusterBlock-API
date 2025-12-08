@@ -27,26 +27,42 @@ entity "**Films**" as Fil {
 entity "**Locations**" as Loc {
 <img:https://emojis.wiki/emoji-pics/facebook/key-facebook.png{scale=0.075}> id: INT
 --
-<img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> id_membre: INT
+<img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> id_utilisateur: INT
 <img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> id_film: INT
 <img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> id_magasin: INT
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> date_location: TIMESTAMP
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> date_retour: TIMESTAMP
 }
  
-entity "**Membres**" as Mem {
-<img:https://emojis.wiki/emoji-pics/facebook/key-facebook.png{scale=0.075}> id: INT
+entity "**Utilisateurs**" as Uti {
+<img:https://emojis.wiki/emoji-pics/facebook/key-facebook.png{scale=0.075}> id: VARCHAR(255)
 --
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> nom: VARCHAR(255)
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> prenom: VARCHAR(255)
 <img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> courriel: VARCHAR(255)
-<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> abonnement_valide: BOOLEAN
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> mot_de_passe: VARCHAR(255)
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> date_creation: TIMESTAMP
+}
+
+entity "**Roles**" as Rol {
+<img:https://emojis.wiki/emoji-pics/facebook/key-facebook.png{scale=0.075}> id: INT
+--
+<img:https://images.emojiterra.com/twitter/v13.1/512px/1f539.png{scale=0.035}> nom: VARCHAR(255)
+}
+
+entity "**Utilisateurs_Roles**" as Uti_Rol {
+<img:https://emojis.wiki/emoji-pics/facebook/key-facebook.png{scale=0.075}> <img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> utilisateur_id: VARCHAR(255)
+<img:https://emojis.wiki/emoji-pics/facebook/key-facebook.png{scale=0.075}> <img:https://cdn3.emoji.gg/emojis/2756_red_key.png{scale=0.0175}> role_id: INT
+--
 }
  
 ' Liens
 Fil |o.[#Black].o| Mag
+
+Uti_Rol }o.[#Black].|| Uti
+Uti_Rol }o.[#Black].|| Rol
  
 Loc }o.[#Black].|| Fil
 Loc }o.[#Black].|| Mag
-Loc }o.[#Black].|| Mem
+Loc }o.[#Black].|| Uti
 @enduml
