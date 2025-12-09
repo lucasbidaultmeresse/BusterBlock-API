@@ -1,6 +1,6 @@
 import pytest
 from app.dao.FilmsDao import FilmDAO
-from app.services.FilmsService import FilmService
+from app.Metier.Services.FilmsService import FilmService
 
 
 @pytest.fixture

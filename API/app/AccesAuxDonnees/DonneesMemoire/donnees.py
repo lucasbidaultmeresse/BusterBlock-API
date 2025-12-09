@@ -7,7 +7,7 @@ films = [
         id_magasin=1,
         titre="Le Dernier Combat",
         genre="Action",
-        résumé="Un soldat tente de survivre dans un monde post-apocalyptique.",
+        resume="Un soldat tente de survivre dans un monde post-apocalyptique.",
         nbr_exemplaires_disponible=5
     ),
     Film(
@@ -15,7 +15,7 @@ films = [
         id_magasin=1,
         titre="Amour de Neige",
         genre="Romance",
-        résumé="Deux inconnus se rencontrent dans un chalet isolé.",
+        resume="Deux inconnus se rencontrent dans un chalet isolé.",
         nbr_exemplaires_disponible=0
     ),
     Film(
@@ -23,7 +23,7 @@ films = [
         id_magasin=2,
         titre="L’Ombre du Passé",
         genre="Thriller",
-        résumé="Un détective découvre un secret de famille bouleversant.",
+        resume="Un détective découvre un secret de famille bouleversant.",
         nbr_exemplaires_disponible=7
     ),
     Film(
@@ -31,7 +31,7 @@ films = [
         id_magasin=3,
         titre="Rires et Larmes",
         genre="Comédie dramatique",
-        résumé="Une mère célibataire apprend à rire à nouveau.",
+        resume="Une mère célibataire apprend à rire à nouveau.",
         nbr_exemplaires_disponible=3
     ),
     Film(
@@ -39,7 +39,7 @@ films = [
         id_magasin=4,
         titre="L’Étoile du Nord",
         genre="Science-fiction",
-        résumé="Un équipage spatial se perd dans une galaxie lointaine.",
+        resume="Un équipage spatial se perd dans une galaxie lointaine.",
         nbr_exemplaires_disponible=4
     ),
     Film(
@@ -47,7 +47,7 @@ films = [
         id_magasin=5,
         titre="Sous la Pluie",
         genre="Drame",
-        résumé="Un musicien lutte contre sa dépendance et son passé.",
+        resume="Un musicien lutte contre sa dépendance et son passé.",
         nbr_exemplaires_disponible=0
     ),
     Film(
@@ -55,7 +55,7 @@ films = [
         id_magasin=6,
         titre="L’Invasion des Chats Zombies",
         genre="Horreur",
-        résumé="Des chats mutants attaquent une petite ville.",
+        resume="Des chats mutants attaquent une petite ville.",
         nbr_exemplaires_disponible=1
     ),
     Film(
@@ -63,7 +63,7 @@ films = [
         id_magasin=7,
         titre="Réalité Virtuelle",
         genre="Science-fiction",
-        résumé="Un programmeur est piégé dans son propre jeu.",
+        resume="Un programmeur est piégé dans son propre jeu.",
         nbr_exemplaires_disponible=9
     ),
     Film(
@@ -71,7 +71,7 @@ films = [
         id_magasin=8,
         titre="Cuisine en Folie",
         genre="Comédie",
-        résumé="Un chef maladroit essaie de sauver son restaurant.",
+        resume="Un chef maladroit essaie de sauver son restaurant.",
         nbr_exemplaires_disponible=6
     ),
     Film(
@@ -79,7 +79,7 @@ films = [
         id_magasin=9,
         titre="Les Rivages du Temps",
         genre="Fantastique",
-        résumé="Une jeune femme voyage à travers les époques.",
+        resume="Une jeune femme voyage à travers les époques.",
         nbr_exemplaires_disponible=0
     ),
 ]

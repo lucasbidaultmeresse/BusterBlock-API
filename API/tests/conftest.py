@@ -19,15 +19,26 @@ def configurer_bd_test():
 
 @pytest.fixture(scope="session")
 def magasin_dao(configurer_bd_test):
-    magasin_dao = MagasinsDAO(configurer_bd_test())
-    magasin_dao.vider_tables(["magasins", "films"])
-    yield magasin_dao
-    magasin_dao.vider_tables(["magasins", "films"])
+    magasindao = MagasinsDAO(configurer_bd_test)
+    magasindao.vider_tables(["magasins", "films"])
+    yield magasindao
+    magasindao.vider_tables(["magasins", "films"])
     
 @pytest.fixture(scope="session")
 def films_dao(configurer_bd_test):
-    dao = FilmsDAO(configurer_bd_test())
+    dao = FilmsDAO(configurer_bd_test)
     dao.vider_tables(["films"])
     yield dao
     dao.vider_tables(["films"])
     
+
+from fastapi.testclient import TestClient
+from app.main import créer_app  # ou 'from app.main import app' si app est déjà instanciée
+
+@pytest.fixture
+def client():
+    """
+    Fixture FastAPI TestClient pour les tests BDD
+    """
+    app = créer_app()  # ou simplement 'app' si app est déjà créé
+    return TestClient(app)

@@ -1,13 +1,13 @@
 import pytest
 from pytest_bdd import given, then, parsers
-from API.tests.AccesAuxDonnees.DAO.DonneesTest.donnéesFilms import films
+from tests.AccesAuxDonnees.DAO.DonneesTest.donnéesFilms import films_test
 
 
 # ---------- GIVEN ----------
 
 @given(parsers.parse("un film existant avec l'identifiant {id_film:d}"), target_fixture="filmAttendu")
 def documenterFilmParId(id_film):
-    for film in films:
+    for film in films_test:
         if film.id == id_film:
             return film
     raise AssertionError(f"Aucun film avec l'id {id_film} dans les données de test.")

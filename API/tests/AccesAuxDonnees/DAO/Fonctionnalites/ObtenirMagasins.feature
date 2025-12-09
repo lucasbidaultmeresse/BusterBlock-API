@@ -8,7 +8,7 @@ Fonctionnalité: Récupération des magasins en stockage
     Lorsque je récupère tous les magasins
     Alors la liste des magasins retournée contient tous les magasins
 
-  Scénario: Récupérer les stations quand la liste est vide
+  Scénario: Récupérer les magasins quand la liste est vide
     Étant donné un jeu de données vide de magasins
     Lorsque je récupère tous les magasins
     Alors la liste des magasins doit être vide

@@ -1,8 +1,8 @@
 from pathlib import Path
 from pytest_bdd import scenarios, given, when, then, parsers
-from tests.BoutEnBout.DonneesTest.donneesMagasins import magasins
-from tests.BoutEnBout.DonneesTest.donneesFilms import films
-
+# from tests.BoutEnBout.DonneesTest.donneesMagasins import magasins
+from tests.BoutEnBout.DonneesTest.donnees import magasins
+from tests.BoutEnBout.DonneesTest.donnees import films
 # -------------------------------------------------------------------
 # Charger le feature
 # -------------------------------------------------------------------
@@ -35,7 +35,7 @@ def ajouter_film_inventaire(client, magasin_dao, user_role):
     return client.post("/inventaire/ajouter", json=payload, headers=headers)
 
 @when("il modifie la quantité ou la disponibilité d'un film dans l'inventaire", target_fixture="reponse")
-def modifier_film_inventaire(client, magasins, films, user_role):
+def modifier_film_inventaire(client, user_role):
     film = films[0]
     magasin = magasins[0]
     payload = {"quantite": 10, "disponible": False}

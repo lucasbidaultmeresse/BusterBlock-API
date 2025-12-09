@@ -1,6 +1,6 @@
 from pathlib import Path
 from pytest_bdd import scenarios, when, parsers
-from API.tests.BoutEnBout.Etapes.ÉtapesCommunesFilms import *
+from tests.BoutEnBout.Etapes.ÉtapesCommunesFilms import *
 from tests.BoutEnBout.Etapes.EtapesCommunesCollections import *
 
 

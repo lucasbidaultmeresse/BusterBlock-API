@@ -1,7 +1,7 @@
 # tests/test_BoutEnBout_ModifierDisponibiliteFilm.py
 from pathlib import Path
 from pytest_bdd import scenarios, when
-from API.tests.BoutEnBout.Etapes.ÉtapesCommunesFilms import *
+from tests.BoutEnBout.Etapes.ÉtapesCommunesFilms import *
 from tests.BoutEnBout.Etapes.EtapesCommunesCollections import *
 
 
