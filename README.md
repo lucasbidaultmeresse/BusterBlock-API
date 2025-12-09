@@ -15,8 +15,12 @@ rectangle "API publique de BusterBlock" {
   nonMember --> (Rechercher un item par titre)
   nonMember --> (Consulter le détail d'un item)
   nonMember --> (Inscription au service)
+  nonMember  --> (Consulter un magasin)
+  nonMember  --> (Rechercher un magasin)
+  nonMember  --> (Filtrer la recherche d'un magasin)
 }
 @enduml
+
 ```
 
 ```plantuml
@@ -27,12 +31,16 @@ skinparam packageStyle rectangle
 actor "Membre" as member
 
 rectangle "Accès Membre (BusterBlock API)" {
-  member --> (1. Consulter le répertoire des médias)
-  member --> (2. Rechercher des items)
-  member --> (3. Location des items)
-  member --> (4. Retour des items)
-  member --> (5. Ré-inscription / Gestion Abonnement)
+  member --> (Consulter le répertoire des médias)
+  member --> (Rechercher des items)
+  member --> (Location des items)
+  member --> (Retour des items)
+  member --> (Ré-inscription / Gestion Abonnement)
+  member  --> (Consulter un magasin)
+  member  --> (Rechercher un magasin)
+  member  --> (Filtrer la recherche d'un magasin)
 }
+
 @enduml
 ```
 
@@ -44,11 +52,16 @@ skinparam packageStyle rectangle
 actor "Employé" as employee
 
 rectangle "Accès Employé (BusterBlock API)" {
-  employee --> (1. Consulter le répertoire des médias)
-  employee --> (2. Rechercher des items)
-  employee --> (3. Modifier la location / disponibilité)
+  employee --> (Consulter le répertoire des médias)
+  employee --> (Rechercher des items)
+  employee --> (Modifier la location / disponibilité)
+  employee --> (Consulter un magasin)
+  employee --> (Rechercher un magasin)
+  employee --> (Filtrer la recherche d'un magasin)
+  employee --> (Gérer l’inventaire par magasin)
 }
 @enduml
+
 ```
 
 ```plantuml
@@ -59,15 +72,23 @@ skinparam packageStyle rectangle
 actor "Manager" as manager
 
 rectangle "Accès Manager (BusterBlock API)" {
-  manager --> (1. Consulter le répertoire des médias)
-  manager --> (2. Rechercher des items)
-  manager --> (3. Location des items)
-  manager --> (4. Retour des items)
-  manager --> (5. Modifier la location / disponibilité)
-  manager --> (6. Modifier/Ajouter/Supprimer l’item)
-  manager --> (7. Manipuler les abonnements)
+  manager --> (Consulter le répertoire des médias)
+  manager --> (Rechercher des items)
+  manager --> (Location des items)
+  manager --> (Retour des items)
+  manager --> (Modifier la location / disponibilité)
+  manager --> (Modifier/Ajouter/Supprimer l’item)
+  manager --> (Manipuler les abonnements)
+  manager  --> (Consulter un magasin)
+  manager  --> (Rechercher un magasin)
+  manager  --> (Filtrer la recherche d'un magasin)
+  manager  --> (Gérer l’inventaire par magasin)
+  manager  --> (Ajouter un magasin)
+  manager  --> (Modifier un magasin)
+  manager  --> (Supprimer un magasin)
 }
 @enduml
+
 ```
 
 ## Installation
