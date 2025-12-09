@@ -596,11 +596,12 @@ client -> user : Afficher la description complète
 
 ```
 
+### La répartition des tâches
+Le binôme de Lucas et Eloge travaillera sur la partie Magasin de l'API.
+<br>
+Et celui de Matthew et Tien travaillera sur la partie Filme de l'API.
+
 ## Licence
 
 API de locations de Medias © 2025 by Richard Tien Tran, Lucas Bidault-Meresse, Eloge Assiobo Kossi Mawuli et Matthew Sabourin est distribué sous licence CC BY-NC-SA 4.0.
 Pour consulter les détails de la licence, visitez https://creativecommons.org/licenses/by-nc-sa/4.0/
-
-## État du projet et développement futur
-
-À venir
