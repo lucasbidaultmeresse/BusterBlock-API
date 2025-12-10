@@ -95,28 +95,47 @@ rectangle "Accès Manager (BusterBlock API)" {
 Étapes à suivre pour installer l'API sur un serveur.
 
 1. Clone le projet
+<br>
 2. Au même niveau que les fichiers Docker, ajouter le fichier .env contenant:
+<br>
 MARIADB_HOST=db
+<br>
 MARIADB_ROOT_PASSWORD=root
+<br>
 MARIADB_DATABASE=busterblock_db
+<br>
 MARIADB_PASSWORD=root
+<br>
 MARIADB_PORT=3306
- 
- 
+<br>
 DOMAINE=api_auth:8090
+<br>
 CLE_PUBLIQUE=http://api_auth:8080/auth/.well-known/jwks.json
+<br>
 AUDIENCE=busterblock_api
+<br>
 ISSUER=https://api_auth:8090/auth/
+<br>
 3. Ajouter aussi un fichier .env-test contenant:
+<br>
 MARIADB_HOST=db
+<br>
 MARIADB_ROOT_PASSWORD=root
+<br>
 MARIADB_DATABASE=busterblock_test
+<br>
 MARIADB_USER=api
+<br>
 MARIADB_PASSWORD=root
+<br>
 MARIADB_PORT=3306
+<br>
 4. Supprimez les conteneurs et les volumes avec la commande:
+<br>
 docker compose down -v
+<br>
 5. Recréez et relancez les conteneurs avec la commande:
+<br>
 docker compose up --build
 
 ## Usage
