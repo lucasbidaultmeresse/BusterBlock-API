@@ -95,15 +95,40 @@ class MagasinsService:
         return [self.convertir_magasin_en_reponse(m) for m in magasins]
 
     # Ajouter un magasin
+    # def créer_magasin(self, magasin_dto: MagasinCreation) -> MagasinReponse:
+    #     magasin = Magasin(**magasin_dto.model_dump())  # Convertir DTO -> Modèle
+    #     if self.dao.obtenir_magasin_par_id(magasin.id):
+    #         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=f"Un magasin avec l'ID {magasin.id} existe déjà")
+    #     if self.dao.obtenir_magasin_par_nom(magasin.nom):
+    #         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=f"Un magasin avec le nom '{magasin.nom}' existe déjà")
+    #     nouveau = self.dao.ajouter_magasin(magasin)
+    #     if not nouveau:
+    #         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Erreur lors de la création du magasin")
+    #     return self.convertir_magasin_en_reponse(nouveau)
     def créer_magasin(self, magasin_dto: MagasinCreation) -> MagasinReponse:
-        magasin = Magasin(**magasin_dto.model_dump())  # Convertir DTO -> Modèle
+        # On ajoute films=[] pour éviter l'erreur
+        magasin = Magasin(**magasin_dto.model_dump(), films=[])  
+
         if self.dao.obtenir_magasin_par_id(magasin.id):
-            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=f"Un magasin avec l'ID {magasin.id} existe déjà")
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=f"Un magasin avec l'ID {magasin.id} existe déjà"
+            )
+
         if self.dao.obtenir_magasin_par_nom(magasin.nom):
-            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=f"Un magasin avec le nom '{magasin.nom}' existe déjà")
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=f"Un magasin avec le nom '{magasin.nom}' existe déjà"
+            )
+
         nouveau = self.dao.ajouter_magasin(magasin)
+
         if not nouveau:
-            raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Erreur lors de la création du magasin")
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="Erreur lors de la création du magasin"
+            )
+
         return self.convertir_magasin_en_reponse(nouveau)
 
     # Remplacer ou créer un magasin

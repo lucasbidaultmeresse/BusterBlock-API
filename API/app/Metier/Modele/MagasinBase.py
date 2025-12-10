@@ -71,9 +71,17 @@ class MagasinBase:
 
     @status.setter
     def status(self, value):
-        if not isinstance(value, bool):
+        if isinstance(value, bool):
+            self._status = value
+        elif isinstance(value, (int, float)):  # accepte 0/1
+            self._status = bool(value)
+        else:
             raise ValueError("Le status doit être un booléen (True/False).")
-        self._status = value
+    # @status.setter
+    # def status(self, value):
+    #     if not isinstance(value, bool):
+    #         raise ValueError("Le status doit être un booléen (True/False).")
+    #     self._status = value
 
     def __eq__(self, other):
         if not isinstance(other, MagasinBase):

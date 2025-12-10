@@ -3,6 +3,7 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from jose import jwt
 import requests
 import os
+from typing import List
 
 # --- Variables d'environnement ---
 CLE_PUBLIQUE = os.getenv("CLE_PUBLIQUE")
@@ -115,3 +116,18 @@ def décoder_jeton(jeton: str):
 def exiger_jeton(credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme)):
     jeton = credentials.credentials
     return décoder_jeton(jeton)
+
+def require_role(*roles: str):
+    """
+    Vérifie que l'utilisateur a l'un des rôles autorisés.
+    Usage : Depends(require_role("manager", "employe"))
+    """
+    def role_checker(payload: dict = Depends(exiger_jeton)):
+        user_roles: List[str] = payload.get("roles", [])
+        if not any(role in user_roles for role in roles):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=f"Accès refusé pour vos rôles: {user_roles}"
+            )
+        return payload
+    return role_checker

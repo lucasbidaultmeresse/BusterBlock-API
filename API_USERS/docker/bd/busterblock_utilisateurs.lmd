@@ -13,10 +13,10 @@ DELETE FROM roles;
 -- ------------------------------------------------------------
 
 INSERT INTO roles (nom) VALUES
-('commis'),
+('manager'),
+('employe'),
 ('membre'),
-('gestionnaire'),
-('admin');
+('visiteur');
 
 -- ------------------------------------------------------------
 --  Insertion des utilisateurs
@@ -33,9 +33,9 @@ INSERT INTO utilisateurs (id, nom, prenom, courriel, mot_de_passe) VALUES
 -- ------------------------------------------------------------
 
 INSERT INTO utilisateurs_roles (utilisateur_id, role_id) VALUES
-('authbb|92bf5d1c-e424-4f67-b29d-2e3ba0fd787d', 1), -- gestionnaire
-('authbb|2c589dfb-0e1e-4598-af73-86b82fc2e458', 2), -- commis
-('authbb|0bc4bd78-a886-4cf3-97e7-935ff15a22ec', 2), -- admin
-('authbb|4f2ce17d-3f39-4a7e-8694-a0c953f4b39c', 3); -- membre
+('authbb|92bf5d1c-e424-4f67-b29d-2e3ba0fd787d', 1), -- manager
+('authbb|2c589dfb-0e1e-4598-af73-86b82fc2e458', 2), -- employe
+('authbb|0bc4bd78-a886-4cf3-97e7-935ff15a22ec', 3), -- membre
+('authbb|4f2ce17d-3f39-4a7e-8694-a0c953f4b39c', 4); -- visiteur
 
 COMMIT;

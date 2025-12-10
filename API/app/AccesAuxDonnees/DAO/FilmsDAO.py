@@ -11,8 +11,8 @@ class FilmsDAO(BaseDAO):
         if config is None:
             config = {
                 "host": os.getenv("MARIADB_HOST", "db"),
-                "user": os.getenv("MARIADB_USER", "api"),
-                "password": os.getenv("MARIADB_PASSWORD", "api"),
+                "user": os.getenv("MARIADB_USER", "root"),
+                "password": os.getenv("MARIADB_PASSWORD", "root"),
                 "database": os.getenv("MARIADB_DATABASE", "busterblock_db"),
                 "port": int(os.getenv("MARIADB_PORT", 3306)),
             }
@@ -221,3 +221,4 @@ class FilmsDAO(BaseDAO):
         finally:
             cur.close()
             conn.close()
+

@@ -1,5 +1,5 @@
 from fastapi import Depends, HTTPException, status
-from app.interface.securite.auth0 import exiger_jeton
+from app.Interface.Securite.auth0 import exiger_jeton
 
 def exiger_role(roles_autorises: list[str]):
 

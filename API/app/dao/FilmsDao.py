@@ -94,3 +94,5 @@ class FilmDAO:
 
     def supprimer_film(self, id_film: int) -> bool:
         return self._dao.supprimer_film(id_film)
+
+    
