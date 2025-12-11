@@ -1,26 +1,4 @@
-# from pydantic import BaseModel
 from math import isclose
-
-# class MagasinBase(BaseModel):
-#     id: int
-#     nom: str
-#     adresse: str
-#     telephone: str
-#     status: bool
-
-#     def __eq__(self, other):
-#         if not isinstance(other, MagasinBase):
-#             return NotImplemented
-
-#         return (
-#             self.id == other.id
-#             and self.nom == other.nom
-#             and self.adresse == other.adresse
-#             and self.telephone == other.telephone
-#             and self.status == other.status
-#         )
-        
-#################################
 
 class MagasinBase:
     def __init__(self, id: int, nom: str, adresse: str, telephone: str, status: bool):
@@ -77,11 +55,6 @@ class MagasinBase:
             self._status = bool(value)
         else:
             raise ValueError("Le status doit être un booléen (True/False).")
-    # @status.setter
-    # def status(self, value):
-    #     if not isinstance(value, bool):
-    #         raise ValueError("Le status doit être un booléen (True/False).")
-    #     self._status = value
 
     def __eq__(self, other):
         if not isinstance(other, MagasinBase):

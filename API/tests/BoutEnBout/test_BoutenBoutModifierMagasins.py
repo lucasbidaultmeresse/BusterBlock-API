@@ -73,8 +73,6 @@ def modifier_magasin_inexistant(magasin_inexistant):
 def verifier_modifications(réponse):
     assert réponse.status_code == 200
     data = réponse.json()
-    # assert data["magasin"]["nom"] == "Magasin modifié"
-    # assert data["magasin"]["status"] is True
     assert data["resultat"][0]["nom"] == "Magasin modifié"
     assert data["resultat"][0]["status"] is True
 

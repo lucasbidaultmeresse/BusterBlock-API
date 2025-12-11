@@ -32,8 +32,6 @@ def utilisateur_non_authentifie():
 
 # WHEN
 @when("il demande la liste des magasins", target_fixture="réponse")
-#@when("l'utilisateur demande la liste des magasins", target_fixture="réponse")
-#@when("il consulte la liste des magasins", target_fixture="réponse")
 def obtenir_liste_magasins(utilisateur=None, utilisateur_non_auth=None, aucun_magasin=None):
     """Appelle l’endpoint pour obtenir la liste des magasins selon le contexte."""
     headers = {}
@@ -111,22 +109,6 @@ def documenterMagasinInexistant(id_magasin):
 # --------------------------
 # FONCTION DE VALIDATION
 # --------------------------
-
-# def validerInformationsMagasin(magasinAttendu, magasinReçu):
-#     """Compare les champs importants du magasin attendu et reçu."""
-#     champs = ["id", "nom", "adresse", "telephone", "status"]
-#     for champ in champs:
-#         attendu = getattr(magasinAttendu, champ)
-#         reçu = magasinReçu[champ]
-#         assert reçu == attendu, f"Différence sur le champ '{champ}': attendu={attendu}, reçu={reçu}"
-
-# def validerInformationsMagasin(magasinsAttendus, magasinsRecus):
-#     champs = ["id", "nom", "adresse", "telephone", "status"]
-#     for attendu, recu in zip(magasinsAttendus, magasinsRecus):
-#         for champ in champs:
-#             val_attendu = getattr(attendu, champ)
-#             val_recu = recu[champ]
-#             assert val_recu == val_attendu, f"Différence sur le champ '{champ}': attendu={val_attendu}, reçu={val_recu}"
 
 def validerInformationsMagasin(magasinAttendu, magasinsRecus):
     """Compare les champs importants du magasin attendu et reçu."""

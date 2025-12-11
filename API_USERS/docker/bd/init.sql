@@ -1,5 +1,5 @@
 -- ===================================================================
---  Script SQL : Création et insertion des magasins et films
+--  Script SQL : Création et insertion des utilisateurs
 --  Compatible : MariaDB / MySQL 10+
 --  Encodage   : UTF-8
 -- ===================================================================

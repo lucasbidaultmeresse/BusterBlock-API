@@ -58,11 +58,6 @@ def utilisateur_non_manager(headers):
 def verifier_magasin_enregistre(réponse):
     assert réponse.status_code == 201
     data = réponse.json()
-    # assert data.get("nom") == "Magasin du Vieux-Port"
-    # assert data.get("adresse") == "123 Rue St-Paul"
-    # assert data.get("telephone") == "5141234567"
-    # assert data.get("status") is True
-    
     #data.get("nom") renvoie None parce que le champ nom n’est pas au premier niveau, il est dans data["resultat"][0]["nom"]
     # accéder au premier élément de la liste "resultat"
     magasin = data["resultat"][0]

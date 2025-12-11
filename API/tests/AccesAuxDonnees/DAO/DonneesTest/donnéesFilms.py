@@ -1,4 +1,3 @@
-#from app.interface.ModèlesRéponses.FilmsRéponses import FilmRéponse
 from app.Metier.Modele.Film import Film
 
 films_test = [

@@ -1,6 +1,5 @@
 from pathlib import Path
 from pytest_bdd import scenarios, given, when, then, parsers
-# from tests.BoutEnBout.DonneesTest.donneesMagasins import magasins
 from tests.BoutEnBout.DonneesTest.donnees import magasins
 from tests.BoutEnBout.DonneesTest.donnees import films
 # -------------------------------------------------------------------

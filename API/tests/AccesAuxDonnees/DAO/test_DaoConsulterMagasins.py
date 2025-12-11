@@ -8,24 +8,6 @@ scenarios(str(cheminScenarios))
 
 @given("un jeu de données initial de magasins", target_fixture="attendues")
 def définir_données(magasin_dao):
-    # conn = magasin_dao.get_connexion()
-    # cur = conn.cursor()
-
-    # for magasin in magasins_test:
-    #     cur.execute("""
-    #         INSERT INTO magasins (id, nom, adresse, telephone, status)
-    #         VALUES (%s, %s, %s, %s, %s)
-    #     """, (magasin.id, magasin.nom, magasin.adresse, magasin.telephone, magasin.status))
-        
-        # for film in magasin.films:
-            # cur.execute("""
-                # INSERT INTO velo (id, id_magasin, titre, genre, resume, nbr_exemplaires_disponible)
-                # VALUES (%s, %s, %s, %s, %s, %s)
-            # """, (film.id, magasin.id))
-
-    # conn.commit()
-    # cur.close()
-    # conn.close()
     magasin_dao.vider_tables(["magasins", "films"])
     for magasin in magasins_test:
         magasin_dao.ajouter_magasin(magasin)  # utiliser la DAO pour insérer
