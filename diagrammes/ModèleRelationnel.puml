@@ -63,6 +63,10 @@ Uti_Rol }o.[#Black].|| Uti
 Uti_Rol }o.[#Black].|| Rol
  
 Loc }o.[#Black].|| Fil
+<<<<<<< HEAD
 Loc }o.[#Black].|| Mag
 Loc }o.[#Black].|| Uti
+=======
+Loc }o.[#Black].|| Mem
+>>>>>>> fusion_magasins_films
 @enduml

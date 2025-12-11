@@ -6,8 +6,8 @@ actor "Manager" as manager
 rectangle "Accès Manager (BusterBlock API)" {
   manager --> (Consulter le répertoire des médias)
   manager --> (Rechercher des items)
-  manager --> (Location des items)
-  manager --> (Retour des items)
+  manager --> (Louer des items)
+  manager --> (Retourner des items)
   manager --> (Modifier la location / disponibilité)
   manager --> (Modifier/Ajouter/Supprimer l’item)
   manager --> (Manipuler les abonnements)
